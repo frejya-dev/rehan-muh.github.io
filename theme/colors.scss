@@ -1,10 +1,10 @@
 /*-- scss:defaults --*/
 
 // Site colours, laid over the cosmo theme (see format: html: theme in _quarto.yml).
-// One accent colour ("ink navy") is used for links, the navbar highlight,
+// One accent colour (a bright blue) is used for links, the navbar highlight,
 // the contents list and every button. Change $ink here to recolour the site.
-$ink: #23395B;
-$ink-dark: #162640;
+$ink: #1891DC;
+$ink-dark: #106091;
 
 $primary: $ink;
 $link-color: $ink;

@@ -2,8 +2,11 @@ project:
   type: website
   output-dir: _site
 
-  # Builds presentations, teaching and CV from _data/cv.yml before each render.
-  pre-render: python _tools/build_pages.py
+  # Before each render: presentations, teaching and CV from _data/cv.yml, then the
+  # favicon in the accent colour of theme/colors.scss.
+  pre-render:
+    - python _tools/build_pages.py
+    - python _tools/make_favicon.py
 
   # Only these files are pages. Everything else is either data or a folder that
   # is copied as it is (see resources).
@@ -49,7 +52,7 @@ website:
   site-url: "https://rehan-muh.github.io"
   description: "Graduate student in Indo-European Studies (UCLA) working on phonology, historical linguistics, and quantitative/computational methods."
   image: "assets/img/prof_pic.jpg"
-  favicon: "assets/img/favicon.png"
+  favicon: "assets/img/favicon.svg"
 
   navbar:
     left:

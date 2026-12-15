@@ -12,7 +12,9 @@ This repository is the source of <https://rehan-muh.github.io>. The site is a [Q
 | CV as a PDF | `assets/pdf/cv.pdf` |
 | Slides of a talk | a PDF in `assets/files/presentations/`, named in the talk's `download` field in `_data/cv.yml` |
 | Navigation bar, footer, site title | `_quarto.yml` |
-| Colours and sizes | `styles.css` |
+| Accent colour (links, buttons, navbar, favicon) | `$ink` and `$ink-dark` in `theme/colors.scss` |
+| Other colours and sizes | `styles.css` |
+| Favicon | drawn by `_tools/make_favicon.py` before every render |
 | Alignment viewers | `_viewer.html`, `viewer.js` and `data/` in each viewer's folder |
 
 `_data/presentations.yml`, `teaching/index.qmd` and `cv/index.qmd` are written by `_tools/build_pages.py` from `_data/cv.yml` before every render. The same script writes `_recent.md`, the recent publications and presentations on the home page, from the top of `_data/publications.yml` and of the talks in `_data/cv.yml`. Changes made directly in those four files are overwritten.
