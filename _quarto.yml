@@ -92,6 +92,7 @@ format:
     css:
       - styles.css
       - theme/cv.css
+      - theme/teaching.css
     toc: true
     footnotes-hover: true
     code-copy: true
