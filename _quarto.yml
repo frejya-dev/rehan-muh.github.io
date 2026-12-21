@@ -91,6 +91,7 @@ format:
     theme: [cosmo, theme/colors.scss]
     css:
       - styles.css
+      - theme/about.css
       - theme/cv.css
       - theme/teaching.css
     toc: true
