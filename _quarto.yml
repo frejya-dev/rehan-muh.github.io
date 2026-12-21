@@ -89,7 +89,9 @@ website:
 format:
   html:
     theme: [cosmo, theme/colors.scss]
-    css: styles.css
+    css:
+      - styles.css
+      - theme/cv.css
     toc: true
     footnotes-hover: true
     code-copy: true
