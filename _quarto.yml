@@ -99,5 +99,5 @@ format:
     code-overflow: wrap
     fig-align: center
     link-external-icon: false
-    link-external-newwindow: true
+    link-external-newwindow: false
     email-obfuscation: javascript
