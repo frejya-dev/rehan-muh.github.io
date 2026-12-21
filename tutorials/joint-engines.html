@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>10 Both at once in INLA and mgcv | Relatives and Neighbours</title>
+<meta name="author" content="Muhammad Rehan">
+<meta name="description" content="Fit the joint model in the two fast engines, then lay out the whole book in one figure: every dependence structure, in every engine, with its slope and interval.  Fitted with INLA, mgcv, brmsModel...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="10 Both at once in INLA and mgcv | Relatives and Neighbours">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Fit the joint model in the two fast engines, then lay out the whole book in one figure: every dependence structure, in every engine, with its slope and interval.  Fitted with INLA, mgcv, brmsModel...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="10 Both at once in INLA and mgcv | Relatives and Neighbours">
+<meta name="twitter:description" content="Fit the joint model in the two fast engines, then lay out the whole book in one figure: every dependence structure, in every engine, with its slope and interval.  Fitted with INLA, mgcv, brmsModel...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only">Relatives and Neighbours</a>:
+        <small class="text-muted">Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li class="book-part">The problem</li>
+<li><a class="" href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></li>
+<li class="book-part">Phylogeny</li>
+<li><a class="" href="trees.html"><span class="header-section-number">2</span> Trees: the raw material</a></li>
+<li><a class="" href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></li>
+<li><a class="" href="phylogeny-engines.html"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space</li>
+<li><a class="" href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></li>
+<li><a class="" href="space-surface.html"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="" href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></li>
+<li><a class="" href="space-engines.html"><span class="header-section-number">8</span> Space in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space and phylogeny</li>
+<li><a class="" href="joint.html"><span class="header-section-number">9</span> Both at once</a></li>
+<li><a class="active" href="joint-engines.html"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="" href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></li>
+<li class="book-part">Sampling and simulation</li>
+<li><a class="" href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></li>
+<li><a class="" href="simulation.html"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li class="book-part">Looking ahead</li>
+<li><a class="" href="where-next.html"><span class="header-section-number">14</span> Where next</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="joint-engines" class="section level1" number="10">
+<h1>
+<span class="header-section-number">10</span> Both at once in INLA and mgcv<a class="anchor" aria-label="anchor" href="#joint-engines"><i class="fas fa-link"></i></a>
+</h1>
+<p class="lede">
+Fit the joint model in the two fast engines, then lay out the whole book in one figure: every dependence structure, in every engine, with its slope and interval.
+</p>
+<p class="chapter-meta">
+<span><b>Fitted with</b> INLA, mgcv, brms</span><span><b>Model fitting</b> about 4 minutes</span><span><b>Packages</b> <code>ape</code> <code>INLA</code> <code>fmesher</code> <code>mgcv</code> <code>spdep</code> <code>sf</code> <code>brms</code> <code>ggplot2</code></span><span><a href="scripts/10-joint-engines.R">Download the R script</a></span>
+</p>
+<div id="set-up-8" class="section level2" number="10.1">
+<h2>
+<span class="header-section-number">10.1</span> Set up<a class="anchor" aria-label="anchor" href="#set-up-8"><i class="fas fa-link"></i></a>
+</h2>
+<p>This chapter needs everything the earlier ones built. Nothing here is new; each block is copied from the chapter named in its comment.</p>
+<div class="sourceCode" id="cb219"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">INLA</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://inlabru-org.github.io/fmesher/">fmesher</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-spatial/spdep/">spdep</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/">sf</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">base</span> <span class="op">&lt;-</span> <span class="st">"https://rehan-muh.github.io/tutorials/data/"</span></span>
+<span><span class="va">d</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"languages.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"glottolog_tree.nwk"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">elev_km</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">elevation</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">m0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the tree as a matrix and its inverse (phylogeny chapters)</span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/vcv.phylo.html">vcv</a></span><span class="op">(</span><span class="va">tree</span>, corr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span><span class="op">]</span></span>
+<span><span class="va">Q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/solve-methods.html">solve</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">Q</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># indices and factors for INLA and mgcv</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">fam_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">family</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">phy_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">sp_id</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">family_f</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">family</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">glottocode_f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">Q</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the neighbour graph (space chapters)</span></span>
+<span><span class="va">coords</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">W</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/spdep/reference/nb2mat.html">nb2mat</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/spdep/reference/testnb.html">make.sym.nb</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/spdep/reference/knn2nb.html">knn2nb</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/spdep/reference/knearneigh.html">knearneigh</a></span><span class="op">(</span><span class="va">coords</span>, k <span class="op">=</span> <span class="fl">5</span>, longlat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            style <span class="op">=</span> <span class="st">"B"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the mesh on the globe and the surface defined on it (space chapters)</span></span>
+<span><span class="va">to_sphere</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">lon</span>, <span class="va">lat</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">rad</span> <span class="op">&lt;-</span> <span class="va">pi</span> <span class="op">/</span> <span class="fl">180</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">rad</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">lon</span> <span class="op">*</span> <span class="va">rad</span><span class="op">)</span>,</span>
+<span>        <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">rad</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">lon</span> <span class="op">*</span> <span class="va">rad</span><span class="op">)</span>,</span>
+<span>        <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">rad</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">mesh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://inlabru-org.github.io/fmesher/reference/fm_rcdt_2d.html">fm_rcdt_2d</a></span><span class="op">(</span>globe <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
+<span><span class="va">spde</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.spde2.pcmatern.html">inla.spde2.pcmatern</a></span><span class="op">(</span><span class="va">mesh</span>, prior.range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.05</span><span class="op">)</span>,</span>
+<span>                            prior.sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">stack</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.stack.html">inla.stack</a></span><span class="op">(</span></span>
+<span>  data    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">ejectives</span><span class="op">)</span>,</span>
+<span>  A       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://inlabru-org.github.io/fmesher/reference/fm_basis.html">fm_basis</a></span><span class="op">(</span><span class="va">mesh</span>, loc <span class="op">=</span> <span class="fu">to_sphere</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">lon</span>, <span class="va">d</span><span class="op">$</span><span class="va">lat</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  effects <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>field <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">mesh</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>,</span>
+<span>                 <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">1</span>, elev_km <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span>,</span>
+<span>                            phy_id <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">phy_id</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># priors and helpers for INLA</span></span>
+<span><span class="va">pc_sd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>prec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>prior <span class="op">=</span> <span class="st">"pc.prec"</span>, param <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fl">0</span>, prec <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">slope_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"0.025quant"</span>, <span class="st">"0.975quant"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html">unlist</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">summary.fixed</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="va">cols</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">sd_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span>, <span class="va">name</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/marginal.html">inla.tmarginal</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fl">1</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span>, <span class="va">fit</span><span class="op">$</span><span class="va">marginals.hyperpar</span><span class="op">[[</span><span class="va">name</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/marginal.html">inla.zmarginal</a></span><span class="op">(</span><span class="va">m</span>, silent <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">mean</span>, lower <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">quant0.025</span>, upper <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">quant0.975</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">classic_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">args</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="va">.args</span></span>
+<span>  <span class="va">args</span><span class="op">$</span><span class="va">inla.mode</span> <span class="op">&lt;-</span> <span class="st">"classic"</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">inla</span>, <span class="va">args</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
+<div id="the-joint-model-in-inla" class="section level2" number="10.2">
+<h2>
+<span class="header-section-number">10.2</span> The joint model in INLA<a class="anchor" aria-label="anchor" href="#the-joint-model-in-inla"><i class="fas fa-link"></i></a>
+</h2>
+<p>Add the phylogenetic <code>generic0</code> term of Chapter <a href="phylogeny-engines.html#phylogeny-engines">4</a> to the SPDE model of Chapter <a href="space-engines.html#space-engines">8</a>. The stack already carries <code>phy_id</code>, so only the formula changes.</p>
+<div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">i_joint</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="va">intercept</span> <span class="op">+</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">field</span>, model <span class="op">=</span> <span class="va">spde</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                  <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">phy_id</span>, model <span class="op">=</span> <span class="st">"generic0"</span>, Cmatrix <span class="op">=</span> <span class="va">Q</span>, hyper <span class="op">=</span> <span class="va">pc_sd</span><span class="op">)</span>,</span>
+<span>                family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.stack.html">inla.stack.data</a></span><span class="op">(</span><span class="va">stack</span><span class="op">)</span>,</span>
+<span>                control.predictor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>A <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.stack.html">inla.stack.A</a></span><span class="op">(</span><span class="va">stack</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>default <span class="op">=</span> <span class="fu">slope_of</span><span class="op">(</span><span class="va">i_joint</span><span class="op">)</span>, classic <span class="op">=</span> <span class="fu">slope_of</span><span class="op">(</span><span class="fu">classic_of</span><span class="op">(</span><span class="va">i_joint</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##         mean   sd 0.025quant 0.975quant
+## default 1.18 0.35       0.52       1.91
+## classic 1.13 0.35       0.48       1.85</code></pre>
+<p>The two computational modes agree, so the fit can be trusted (Chapter <a href="space-engines.html#space-engines">8</a> explains the check).</p>
+<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"0.025quant"</span>, <span class="st">"0.975quant"</span><span class="op">)</span></span>
+<span><span class="fu">sd_of</span><span class="op">(</span><span class="va">i_joint</span>, <span class="st">"Precision for phy_id"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  mean lower upper 
+##  0.80  0.15  1.98</code></pre>
+<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">i_joint</span><span class="op">$</span><span class="va">summary.hyperpar</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Range for field"</span>, <span class="st">"Stdev for field"</span><span class="op">)</span>, <span class="va">ci</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##                 mean 0.025quant 0.975quant
+## Range for field 1.21       0.67       2.00
+## Stdev for field 5.13       2.98       8.13</code></pre>
+</div>
+<div id="the-joint-model-in-mgcv" class="section level2" number="10.3">
+<h2>
+<span class="header-section-number">10.3</span> The joint model in mgcv<a class="anchor" aria-label="anchor" href="#the-joint-model-in-mgcv"><i class="fas fa-link"></i></a>
+</h2>
+<p>In a GAM the joint model is two smooths added together: the tree-penalised one and the spline on the sphere.</p>
+<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g_joint</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>                 <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">glottocode_f</span>, bs <span class="op">=</span> <span class="st">"mrf"</span>, xt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>penalty <span class="op">=</span> <span class="va">Q</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                 <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">lat</span>, <span class="va">lon</span>, bs <span class="op">=</span> <span class="st">"sos"</span>, k <span class="op">=</span> <span class="fl">60</span><span class="op">)</span>,</span>
+<span>               family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">g_joint</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span></span></code></pre></div>
+<pre><code>##             Estimate Std. Error z value Pr(&gt;|z|)
+## (Intercept)    -6.75      1.987   -3.40 0.000686
+## elev_km         1.26      0.507    2.49 0.012759</code></pre>
+<div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">g_joint</span><span class="op">)</span><span class="op">$</span><span class="va">s.table</span></span></code></pre></div>
+<pre><code>##                  edf Ref.df Chi.sq p-value
+## s(glottocode_f) 34.7    498   38.1  0.1414
+## s(lat,lon)      21.9     59   44.5  0.0257</code></pre>
+<p>The <code>edf</code> column is the GAM’s version of the credit question of Chapter <a href="joint.html#joint">9</a>. It says how much of each term’s flexibility the fit ended up using once the other was present.</p>
+<blockquote>
+<p><strong>What this assumes.</strong> These standard errors treat the estimated penalties as known, which makes them a little too small. <code>vcov(g_joint, unconditional = TRUE)</code> returns a covariance matrix corrected for it <span class="citation">(<a href="references.html#ref-wood2016">Wood et al. 2016</a>)</span>.</p>
+</blockquote>
+<div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">g_joint</span>, unconditional <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="st">"elev_km"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## elev_km 
+##    0.58</code></pre>
+</div>
+<div id="the-joint-model-three-engines" class="section level2" number="10.4">
+<h2>
+<span class="header-section-number">10.4</span> The joint model, three engines<a class="anchor" aria-label="anchor" href="#the-joint-model-three-engines"><i class="fas fa-link"></i></a>
+</h2>
+<p>Bring back the brms fit of Chapter <a href="joint.html#joint">9</a>. If you ran that chapter the call loads the saved fit; if not, it fits now, which takes several minutes.</p>
+<div class="sourceCode" id="cb232"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms">brms</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>mc.cores <span class="op">=</span> <span class="fl">4</span>, brms.backend <span class="op">=</span> <span class="st">"cmdstanr"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"fits"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html">st_as_sf</a></span><span class="op">(</span><span class="va">d</span>, coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span><span class="op">)</span></span>
+<span><span class="va">xy</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_coordinates.html">st_coordinates</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_transform.html">st_transform</a></span><span class="op">(</span><span class="va">pts</span>, <span class="st">"+proj=eqearth"</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1e6</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">p_b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu">normal</span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">b</span><span class="op">)</span></span>
+<span><span class="va">b_joint</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gr.html">gr</a></span><span class="op">(</span><span class="va">glottocode</span>, cov <span class="op">=</span> <span class="va">A</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                 <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gp.html">gp</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, k <span class="op">=</span> <span class="fl">20</span>, c <span class="op">=</span> <span class="fl">5</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>               data <span class="op">=</span> <span class="va">d</span>, data2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>A <span class="op">=</span> <span class="va">A</span><span class="op">)</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>               prior <span class="op">=</span> <span class="va">p_b</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sd</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                       <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sdgp</span><span class="op">)</span>,</span>
+<span>               control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>adapt_delta <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span>,</span>
+<span>               seed <span class="op">=</span> <span class="fl">1</span>, file <span class="op">=</span> <span class="st">"fits/m_joint"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb233"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4.5</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
+<span><span class="va">averaged</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">eta</span>, <span class="va">b</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">at_sea</span> <span class="op">&lt;-</span> <span class="va">eta</span> <span class="op">-</span> <span class="va">b</span> <span class="op">*</span> <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span>           <span class="co"># every language moved to 0 km</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="kw">function</span><span class="op">(</span><span class="va">xi</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">at_sea</span> <span class="op">+</span> <span class="va">b</span> <span class="op">*</span> <span class="va">xi</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">draws</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_df.html">as_draws_df</a></span><span class="op">(</span><span class="va">b_joint</span><span class="op">)</span></span>
+<span><span class="va">eta</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/rstantools/reference/posterior_linpred.html">posterior_linpred</a></span><span class="op">(</span><span class="va">b_joint</span><span class="op">)</span></span>
+<span><span class="va">p</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="kw">function</span><span class="op">(</span><span class="va">xi</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">draws</span><span class="op">$</span><span class="va">b_elev_km</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">rowMeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">eta</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/outer.html">outer</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span><span class="op">)</span> <span class="op">+</span> <span class="va">b</span> <span class="op">*</span> <span class="va">xi</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">band</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, lo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.025</span><span class="op">)</span>,</span>
+<span>                   hi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"brms"</span>, p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">colMeans</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"INLA"</span>,</span>
+<span>             p <span class="op">=</span> <span class="fu">averaged</span><span class="op">(</span><span class="va">i_joint</span><span class="op">$</span><span class="va">summary.linear.predictor</span><span class="op">$</span><span class="va">mean</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>                          <span class="va">i_joint</span><span class="op">$</span><span class="va">summary.fixed</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="st">"mean"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"mgcv"</span>,</span>
+<span>             p <span class="op">=</span> <span class="fu">averaged</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">g_joint</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">g_joint</span><span class="op">)</span><span class="op">[[</span><span class="st">"elev_km"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">naive</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">m0</span>, newdata <span class="op">=</span> <span class="va">naive</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">lines</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">elev_km</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html">geom_ribbon</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">band</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">lo</span>, ymax <span class="op">=</span> <span class="va">hi</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span>,</span>
+<span>              fill <span class="op">=</span> <span class="st">"grey10"</span>, alpha <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="va">engine</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"grey10"</span>, linewidth <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">naive</span>, linetype <span class="op">=</span> <span class="st">"22"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_linetype_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"solid"</span>, <span class="st">"42"</span>, <span class="st">"13"</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"elevation (km)"</span>, y <span class="op">=</span> <span class="st">"probability of ejectives"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:joint-engines-joint-lines"></span>
+<span id="fig:joint-engines-joint-lines" style="display:block;"></span>
+<img src="figures/10-joint-engines/joint-lines-1.png" alt="The joint model's regression line from three engines, averaged over the sample: brms with its 95% band, INLA and mgcv as lines. The dashed line is the naive regression. The engines differ in their surface (flat Gaussian process, SPDE on the globe, spline on the sphere) and still draw nearly one line." width="710"><p class="caption">
+Figure 10.1: The joint model’s regression line from three engines, averaged over the sample: brms with its 95% band, INLA and mgcv as lines. The dashed line is the naive regression. The engines differ in their surface (flat Gaussian process, SPDE on the globe, spline on the sphere) and still draw nearly one line.
+</p>
+</div>
+</div>
+<div id="the-whole-book-in-one-figure" class="section level2" number="10.5">
+<h2>
+<span class="header-section-number">10.5</span> The whole book in one figure<a class="anchor" aria-label="anchor" href="#the-whole-book-in-one-figure"><i class="fas fa-link"></i></a>
+</h2>
+<p>Every dependence structure has now been fitted in every engine that offers it. Collect all of them. The INLA and mgcv models refit here in a minute or two; the brms ones load from <code>fits/</code>.</p>
+<div class="sourceCode" id="cb234"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># INLA: family, phylogeny, neighbours (classic mode), surface</span></span>
+<span><span class="va">i_fam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">fam_id</span>, model <span class="op">=</span> <span class="st">"iid"</span>, hyper <span class="op">=</span> <span class="va">pc_sd</span><span class="op">)</span>,</span>
+<span>              family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="va">d</span>, control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span><span class="va">i_phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>                <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">phy_id</span>, model <span class="op">=</span> <span class="st">"generic0"</span>, Cmatrix <span class="op">=</span> <span class="va">Q</span>, hyper <span class="op">=</span> <span class="va">pc_sd</span><span class="op">)</span>,</span>
+<span>              family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="va">d</span>, control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span><span class="va">i_bym</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>                <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">sp_id</span>, model <span class="op">=</span> <span class="st">"bym2"</span>, graph <span class="op">=</span> <span class="va">W</span>, scale.model <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                  hyper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">pc_sd</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>phi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>prior <span class="op">=</span> <span class="st">"pc"</span>,</span>
+<span>                                                   param <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>              family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="va">d</span>, control.fixed <span class="op">=</span> <span class="va">fixed</span>,</span>
+<span>              inla.mode <span class="op">=</span> <span class="st">"classic"</span><span class="op">)</span></span>
+<span><span class="va">i_spde</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="va">intercept</span> <span class="op">+</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">field</span>, model <span class="op">=</span> <span class="va">spde</span><span class="op">)</span>,</span>
+<span>               family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.stack.html">inla.stack.data</a></span><span class="op">(</span><span class="va">stack</span><span class="op">)</span>,</span>
+<span>               control.predictor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>A <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.stack.html">inla.stack.A</a></span><span class="op">(</span><span class="va">stack</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>               control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># mgcv: family, phylogeny, surface</span></span>
+<span><span class="va">g_fam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/s.html">s</a></span><span class="op">(</span><span class="va">family_f</span>, bs <span class="op">=</span> <span class="st">"re"</span><span class="op">)</span>,</span>
+<span>             family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span><span class="va">g_phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>               <span class="fu"><a href="https://paulbuerkner.com/brms/reference/s.html">s</a></span><span class="op">(</span><span class="va">glottocode_f</span>, bs <span class="op">=</span> <span class="st">"mrf"</span>, xt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>penalty <span class="op">=</span> <span class="va">Q</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span><span class="va">g_sos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/s.html">s</a></span><span class="op">(</span><span class="va">lat</span>, <span class="va">lon</span>, bs <span class="op">=</span> <span class="st">"sos"</span>, k <span class="op">=</span> <span class="fl">60</span><span class="op">)</span>,</span>
+<span>             family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># brms: the saved fits of the earlier chapters</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">W</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span><span class="op">)</span></span>
+<span><span class="va">saved</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">formula</span>, <span class="va">prior</span>, <span class="va">name</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">formula</span>, data <span class="op">=</span> <span class="va">d</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>, prior <span class="op">=</span> <span class="va">prior</span>, seed <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>      file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"fits/"</span>, <span class="va">name</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">b_fam</span> <span class="op">&lt;-</span> <span class="fu">saved</span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">family</span><span class="op">)</span>,</span>
+<span>               <span class="va">p_b</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sd</span><span class="op">)</span>, <span class="st">"m_fam"</span><span class="op">)</span></span>
+<span><span class="va">b_phy</span> <span class="op">&lt;-</span> <span class="fu">saved</span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gr.html">gr</a></span><span class="op">(</span><span class="va">glottocode</span>, cov <span class="op">=</span> <span class="va">A</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>               <span class="va">p_b</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sd</span><span class="op">)</span>, <span class="st">"m_phy"</span>,</span>
+<span>               data2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>A <span class="op">=</span> <span class="va">A</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">b_gp</span>  <span class="op">&lt;-</span> <span class="fu">saved</span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gp.html">gp</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, k <span class="op">=</span> <span class="fl">20</span>, c <span class="op">=</span> <span class="fl">5</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>               <span class="va">p_b</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sdgp</span><span class="op">)</span>, <span class="st">"m_gp"</span>,</span>
+<span>               control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>adapt_delta <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">b_bym</span> <span class="op">&lt;-</span> <span class="fu">saved</span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/car.html">car</a></span><span class="op">(</span><span class="va">W</span>, gr <span class="op">=</span> <span class="va">glottocode</span>, type <span class="op">=</span> <span class="st">"bym2"</span><span class="op">)</span>,</span>
+<span>               <span class="va">p_b</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sdcar</span><span class="op">)</span>, <span class="st">"m_bym"</span>,</span>
+<span>               data2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>W <span class="op">=</span> <span class="va">W</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>One row per fit: the slope, its error and its 95% interval.</p>
+<div class="sourceCode" id="cb235"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">from_brms</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html">fixef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">from_inla</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="fu">slope_of</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">from_mgcv</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">entry</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">structure</span>, <span class="va">engine</span>, <span class="va">v</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="va">structure</span>, <span class="va">engine</span>, <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"family intercept"</span>, <span class="st">"brms"</span>, <span class="fu">from_brms</span><span class="op">(</span><span class="va">b_fam</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"family intercept"</span>, <span class="st">"INLA"</span>, <span class="fu">from_inla</span><span class="op">(</span><span class="va">i_fam</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"family intercept"</span>, <span class="st">"mgcv"</span>, <span class="fu">from_mgcv</span><span class="op">(</span><span class="va">g_fam</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny"</span>, <span class="st">"brms"</span>, <span class="fu">from_brms</span><span class="op">(</span><span class="va">b_phy</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny"</span>, <span class="st">"INLA"</span>, <span class="fu">from_inla</span><span class="op">(</span><span class="va">i_phy</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny"</span>, <span class="st">"mgcv"</span>, <span class="fu">from_mgcv</span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"space: surface"</span>, <span class="st">"brms"</span>, <span class="fu">from_brms</span><span class="op">(</span><span class="va">b_gp</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"space: surface"</span>, <span class="st">"INLA"</span>, <span class="fu">from_inla</span><span class="op">(</span><span class="va">i_spde</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"space: surface"</span>, <span class="st">"mgcv"</span>, <span class="fu">from_mgcv</span><span class="op">(</span><span class="va">g_sos</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"space: neighbours"</span>, <span class="st">"brms"</span>, <span class="fu">from_brms</span><span class="op">(</span><span class="va">b_bym</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"space: neighbours"</span>, <span class="st">"INLA"</span>, <span class="fu">from_inla</span><span class="op">(</span><span class="va">i_bym</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny + space"</span>, <span class="st">"brms"</span>, <span class="fu">from_brms</span><span class="op">(</span><span class="va">b_joint</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny + space"</span>, <span class="st">"INLA"</span>, <span class="fu">from_inla</span><span class="op">(</span><span class="va">i_joint</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">entry</span><span class="op">(</span><span class="st">"phylogeny + space"</span>, <span class="st">"mgcv"</span>, <span class="fu">from_mgcv</span><span class="op">(</span><span class="va">g_joint</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">grid</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"slope"</span>, <span class="st">"error"</span>, <span class="st">"lower"</span>, <span class="st">"upper"</span><span class="op">)</span></span>
+<span><span class="va">grid</span><span class="op">$</span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="va">grid</span><span class="op">$</span><span class="va">slope</span> <span class="op">/</span> <span class="va">grid</span><span class="op">$</span><span class="va">error</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">grid</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">grid</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">7</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##            structure engine slope error lower upper ratio
+## 1   family intercept   brms  1.29  0.31  0.70  1.91  4.15
+## 2   family intercept   INLA  1.36  0.31  0.79  2.00  4.39
+## 3   family intercept   mgcv  1.16  0.31  0.56  1.77  3.77
+## 4          phylogeny   brms  1.49  0.42  0.73  2.39  3.52
+## 5          phylogeny   INLA  1.45  0.40  0.78  2.38  3.62
+## 6          phylogeny   mgcv  0.97  0.36  0.27  1.67  2.71
+## 7     space: surface   brms  1.13  0.27  0.65  1.69  4.27
+## 8     space: surface   INLA  1.09  0.32  0.48  1.73  3.41
+## 9     space: surface   mgcv  1.10  0.35  0.41  1.80  3.14
+## 10 space: neighbours   brms  1.17  0.37  0.52  1.97  3.15
+## 11 space: neighbours   INLA  1.13  0.32  0.56  1.80  3.53
+## 12 phylogeny + space   brms  1.37  0.40  0.65  2.24  3.45
+## 13 phylogeny + space   INLA  1.18  0.35  0.52  1.91  3.37
+## 14 phylogeny + space   mgcv  1.26  0.51  0.27  2.26  2.49</code></pre>
+<div class="sourceCode" id="cb237"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">kind_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">structure</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"+"</span>, <span class="va">structure</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="st">"both"</span>,</span>
+<span>         <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"space"</span>, <span class="va">structure</span><span class="op">)</span>, <span class="st">"space"</span>, <span class="st">"ancestry"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">hues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>ancestry <span class="op">=</span> <span class="st">"#1BAF7A"</span>, space <span class="op">=</span> <span class="st">"#2A78D6"</span>, both <span class="op">=</span> <span class="st">"grey10"</span><span class="op">)</span></span>
+<span><span class="va">grid</span><span class="op">$</span><span class="va">kind</span> <span class="op">&lt;-</span> <span class="fu">kind_of</span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">structure</span><span class="op">)</span></span>
+<span><span class="va">grid</span><span class="op">$</span><span class="va">structure</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">structure</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">grid</span><span class="op">$</span><span class="va">structure</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">grid</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">slope</span>, <span class="va">structure</span>, colour <span class="op">=</span> <span class="va">kind</span>, shape <span class="op">=</span> <span class="va">engine</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"13"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">m0</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, linetype <span class="op">=</span> <span class="st">"22"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html">geom_linerange</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">lower</span>, xmax <span class="op">=</span> <span class="va">upper</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>                 position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.6</span>, position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">hues</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>brms <span class="op">=</span> <span class="fl">16</span>, INLA <span class="op">=</span> <span class="fl">17</span>, mgcv <span class="op">=</span> <span class="fl">15</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"log-odds of ejectives per km of elevation"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:joint-engines-all-plot"></span>
+<span id="fig:joint-engines-all-plot" style="display:block;"></span>
+<img src="figures/10-joint-engines/all-plot-1.png" alt="The elevation slope with its 95% interval from fourteen fits: five dependence structures in up to three engines. Green is ancestry, blue is space, black is both. The dashed line is the naive estimate of 0.84, the dotted line is zero. Engines agree within each structure, and every structure moves the estimate the same way." width="710"><p class="caption">
+Figure 10.2: The elevation slope with its 95% interval from fourteen fits: five dependence structures in up to three engines. Green is ancestry, blue is space, black is both. The dashed line is the naive estimate of 0.84, the dotted line is zero. Engines agree within each structure, and every structure moves the estimate the same way.
+</p>
+</div>
+<p>Read the figure in two directions.</p>
+<p>Within a row, the engines agree. Stan’s sampler, INLA’s approximation and mgcv’s penalised likelihood are three different computations, with priors in two of them and none in the third, and they land within each other’s intervals for every structure. Where they differ most, the phylogenetic row, mgcv has no prior holding the lineage variance down and INLA and brms do.</p>
+<p>Between rows, the structures agree on the conclusion and differ in detail. Every interval excludes zero, every interval is at least twice as wide as the naive one, and the ratio of slope to error falls from 5.7 in the naive model to between 2.5 and 4.4.</p>
+<p>The main result of this book is that how you model the dependence between languages matters much less than whether you model it.</p>
+<blockquote>
+<p><strong>Watch out.</strong> The agreement in this figure is agreement among models of one family: a regression with Gaussian latent effects. The phylogenetic logistic regression of Chapter <a href="phylogeny-engines.html#phylogeny-engines">4</a>, which models the feature’s own history, gave a weaker result, and Chapter <a href="simulation.html#simulation">13</a> shows a situation in which all of these models are wrong together.</p>
+</blockquote>
+</div>
+<div id="what-to-carry-forward-9" class="section level2" number="10.6">
+<h2>
+<span class="header-section-number">10.6</span> What to carry forward<a class="anchor" aria-label="anchor" href="#what-to-carry-forward-9"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>The joint model is <code>f(field, model = spde) + f(id, model = "generic0", Cmatrix = Q)</code> in INLA and two smooths, <code>mrf</code> and <code>sos</code>, in mgcv.</li>
+<li>Three engines give one answer for every structure. Fit with the fast ones while you explore and confirm the model you report with brms.</li>
+<li>Build the grid of the same slope across structures and engines as a robustness check. It takes a few minutes.</li>
+</ul>
+<p>Chapter <a href="outcomes.html#outcomes">11</a> keeps the joint model and changes the outcome from a yes or no to a measurement, a count and ordered classes. The two chapters after it step back from modelling: first the older alternative, sampling, then a test of everything on data where the truth is known.</p>
+</div>
+<div id="further-reading-10" class="section level2" number="10.7">
+<h2>
+<span class="header-section-number">10.7</span> Further reading<a class="anchor" aria-label="anchor" href="#further-reading-10"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>How earlier studies combined the two.</strong> The first joint controls were two crossed grouping factors, family and area, as random intercepts <span class="citation">(<a href="references.html#ref-jaeger2011">Jaeger et al. 2011</a>)</span>. That is a joint model in which both structures are as coarse as they can be. The next step kept the same logic with finer structures. <span class="citation">Bromham et al. (<a href="references.html#ref-bromham2018">2018</a>)</span> control for relatedness and proximity together in cross-cultural regressions and show how many published associations do not survive both. <span class="citation">Guzmán Naranjo and Becker (<a href="references.html#ref-guzman2022">2022</a>)</span> combine a phylogenetic term with a Gaussian process in brms, the model of Chapter <a href="joint.html#joint">9</a>, and compare it with the coarser alternatives on typological data. <span class="citation">Dinnage et al. (<a href="references.html#ref-dinnage2020">2020</a>)</span> coin the name spatiophylogenetic model for the INLA version, and <span class="citation"><span class="nocase">Skirgård et al.</span> (<a href="references.html#ref-skirgard2023">2023</a>)</span> apply it to Grambank with two fixed precision matrices, one from a global tree and one from a spatial kernel, and report for each feature how the variance divides between them. The model of this chapter differs from theirs in estimating the spatial range from the data.</p>
+<ul>
+<li>
+<span class="citation">Gelman et al. (<a href="references.html#ref-gelman2020">2020</a>)</span> and <span class="citation">Gabry et al. (<a href="references.html#ref-gabry2019">2019</a>)</span> describe the checks any of these models should pass before its estimates are read.</li>
+<li>Comparing such models by cross-validation needs care: see <span class="citation">Bürkner et al. (<a href="references.html#ref-burkner2021">2021</a>)</span> for leave-one-out with correlated latent effects and <span class="citation"><span class="nocase">Roberts et al.</span> (<a href="references.html#ref-roberts2017">2017</a>)</span> for blocked designs.</li>
+<li>On what the slope of a joint model means when the predictor is itself structured, see <span class="citation">Hodges and Reich (<a href="references.html#ref-hodges2010">2010</a>)</span>, <span class="citation">Hanks et al. (<a href="references.html#ref-hanks2015">2015</a>)</span> and <span class="citation">Dupont et al. (<a href="references.html#ref-dupont2022">2022</a>)</span>.</li>
+</ul>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="joint.html"><span class="header-section-number">9</span> Both at once</a></div>
+<div class="next"><a href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#joint-engines"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="nav-link" href="#set-up-8"><span class="header-section-number">10.1</span> Set up</a></li>
+<li><a class="nav-link" href="#the-joint-model-in-inla"><span class="header-section-number">10.2</span> The joint model in INLA</a></li>
+<li><a class="nav-link" href="#the-joint-model-in-mgcv"><span class="header-section-number">10.3</span> The joint model in mgcv</a></li>
+<li><a class="nav-link" href="#the-joint-model-three-engines"><span class="header-section-number">10.4</span> The joint model, three engines</a></li>
+<li><a class="nav-link" href="#the-whole-book-in-one-figure"><span class="header-section-number">10.5</span> The whole book in one figure</a></li>
+<li><a class="nav-link" href="#what-to-carry-forward-9"><span class="header-section-number">10.6</span> What to carry forward</a></li>
+<li><a class="nav-link" href="#further-reading-10"><span class="header-section-number">10.7</span> Further reading</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Relatives and Neighbours</strong>: Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only" was written by Muhammad Rehan. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

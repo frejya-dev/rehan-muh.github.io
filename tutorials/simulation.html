@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>13 Does it recover the truth? | Relatives and Neighbours</title>
+<meta name="author" content="Muhammad Rehan">
+<meta name="description" content="Real data cannot say which method is right, because nobody knows the true slope. Simulate data on the real tree and the real map where the slope is known, and see which methods find it.  Fitted...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="13 Does it recover the truth? | Relatives and Neighbours">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Real data cannot say which method is right, because nobody knows the true slope. Simulate data on the real tree and the real map where the slope is known, and see which methods find it.  Fitted...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="13 Does it recover the truth? | Relatives and Neighbours">
+<meta name="twitter:description" content="Real data cannot say which method is right, because nobody knows the true slope. Simulate data on the real tree and the real map where the slope is known, and see which methods find it.  Fitted...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only">Relatives and Neighbours</a>:
+        <small class="text-muted">Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li class="book-part">The problem</li>
+<li><a class="" href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></li>
+<li class="book-part">Phylogeny</li>
+<li><a class="" href="trees.html"><span class="header-section-number">2</span> Trees: the raw material</a></li>
+<li><a class="" href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></li>
+<li><a class="" href="phylogeny-engines.html"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space</li>
+<li><a class="" href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></li>
+<li><a class="" href="space-surface.html"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="" href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></li>
+<li><a class="" href="space-engines.html"><span class="header-section-number">8</span> Space in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space and phylogeny</li>
+<li><a class="" href="joint.html"><span class="header-section-number">9</span> Both at once</a></li>
+<li><a class="" href="joint-engines.html"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="" href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></li>
+<li class="book-part">Sampling and simulation</li>
+<li><a class="" href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></li>
+<li><a class="active" href="simulation.html"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li class="book-part">Looking ahead</li>
+<li><a class="" href="where-next.html"><span class="header-section-number">14</span> Where next</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="simulation" class="section level1" number="13">
+<h1>
+<span class="header-section-number">13</span> Does it recover the truth?<a class="anchor" aria-label="anchor" href="#simulation"><i class="fas fa-link"></i></a>
+</h1>
+<p class="lede">
+Real data cannot say which method is right, because nobody knows the true slope. Simulate data on the real tree and the real map where the slope is known, and see which methods find it.
+</p>
+<p class="chapter-meta">
+<span><b>Fitted with</b> nlme, phylolm, mgcv</span><span><b>Model fitting</b> about 25 minutes for the full simulation</span><span><b>Packages</b> <code>ape</code> <code>nlme</code> <code>phylolm</code> <code>mgcv</code> <code>ggplot2</code></span><span><a href="scripts/13-simulation.R">Download the R script</a></span>
+</p>
+<div id="why-simulate" class="section level2" number="13.1">
+<h2>
+<span class="header-section-number">13.1</span> Why simulate<a class="anchor" aria-label="anchor" href="#why-simulate"><i class="fas fa-link"></i></a>
+</h2>
+<p>Every chapter so far fitted a different model to the same 500 languages and got a somewhat different slope. The data cannot say which one is right, because the true effect of elevation on ejectives is the thing nobody knows.</p>
+<p>Simulation turns the question round <span class="citation">(<a href="references.html#ref-morris2019sim">T. P. Morris et al. 2019</a>)</span>. Build an artificial world where you choose the slope, generate data from it, and hand the data to each method without telling it the answer. Do that a few hundred times and you can measure what no real data set can show: how often a method finds an effect that is not there, how far its estimates fall from the truth, and whether its intervals contain the truth as often as they claim.</p>
+</div>
+<div id="set-up-11" class="section level2" number="13.2">
+<h2>
+<span class="header-section-number">13.2</span> Set up<a class="anchor" aria-label="anchor" href="#set-up-11"><i class="fas fa-link"></i></a>
+</h2>
+<p>The simulated worlds use the real tree and the real coordinates of the 500 languages, so they have the same lopsided families and the same crowded and empty regions as the real sample. Only the predictor and the outcome are invented.</p>
+<div class="sourceCode" id="cb273"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://svn.r-project.org/R-packages/trunk/nlme/">nlme</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lamho86/phylolm">phylolm</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">base</span> <span class="op">&lt;-</span> <span class="st">"https://rehan-muh.github.io/tutorials/data/"</span></span>
+<span><span class="va">d</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"languages.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"glottolog_tree.nwk"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">family</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">family</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"fits"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Two matrices describe how the languages depend on each other: the phylogenetic correlation matrix of Chapter <a href="phylogeny.html#phylogeny">3</a>, and a spatial correlation matrix in which correlation falls off exponentially with great-circle distance, reaching about a third at 1,000 km.</p>
+<div class="sourceCode" id="cb274"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">A</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/vcv.phylo.html">vcv</a></span><span class="op">(</span><span class="va">tree</span>, corr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span><span class="op">]</span></span>
+<span><span class="va">km</span> <span class="op">&lt;-</span> <span class="fu">sp</span><span class="fu">::</span><span class="fu"><a href="https://edzer.github.io/sp/reference/spDistsN1.html">spDists</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, longlat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">S</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="va">km</span> <span class="op">/</span> <span class="fl">1000</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># multiplying independent noise by these factors gives noise with the</span></span>
+<span><span class="co"># correlation structure of the tree (LA) or of the map (LS)</span></span>
+<span><span class="va">LA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/chol-methods.html">chol</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">LS</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/chol-methods.html">chol</a></span><span class="op">(</span><span class="va">S</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fl">1e-8</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="a-world-with-a-known-slope" class="section level2" number="13.3">
+<h2>
+<span class="header-section-number">13.3</span> A world with a known slope<a class="anchor" aria-label="anchor" href="#a-world-with-a-known-slope"><i class="fas fa-link"></i></a>
+</h2>
+<p>One function builds a world. Both the predictor <code>x</code> and the outcome <code>y</code> get a phylogenetic part, a spatial part and independent noise. The outcome also gets <code>beta</code> times the predictor. <code>beta</code> is the truth the methods have to recover.</p>
+<div class="sourceCode" id="cb275"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">simulate_world</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">beta</span>, <span class="va">shared</span> <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">field</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fl">0.6</span> <span class="op">*</span> <span class="va">LA</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.6</span> <span class="op">*</span> <span class="va">LS</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span>  <span class="va">fx</span> <span class="op">&lt;-</span> <span class="fu">field</span><span class="op">(</span><span class="op">)</span>                          <span class="co"># what shapes the predictor</span></span>
+<span>  <span class="va">fy</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">shared</span><span class="op">)</span> <span class="va">fx</span> <span class="kw">else</span> <span class="fu">field</span><span class="op">(</span><span class="op">)</span>      <span class="co"># what shapes the outcome</span></span>
+<span>  <span class="va">w</span>  <span class="op">&lt;-</span> <span class="va">d</span></span>
+<span>  <span class="va">w</span><span class="op">$</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">fx</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">w</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">beta</span> <span class="op">*</span> <span class="va">w</span><span class="op">$</span><span class="va">x</span> <span class="op">+</span> <span class="va">fy</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">w</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The predictor is structured on purpose. If <code>x</code> were plain noise, ordinary regression would have honest standard errors whatever the outcome did. Galton’s problem <span class="citation">(<a href="references.html#ref-naroll1961">Naroll 1961</a>)</span> needs both sides to follow the tree and the map, as elevation and ejectives both do.</p>
+<p>The outcome is continuous. That keeps every method fast, puts all their slopes on one scale, and gives the sampling tradition its fairest hearing, since ordinary least squares on a balanced sample is exactly what it prescribes.</p>
+<p>Three scenarios cover the three ways a method can go wrong.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Scenario</th>
+<th align="left"><code>beta</code></th>
+<th align="left"><code>shared</code></th>
+<th align="left">What it tests</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">no effect</td>
+<td align="left">0</td>
+<td align="left">no</td>
+<td align="left">How often does a method report an effect that is not there?</td>
+</tr>
+<tr class="even">
+<td align="left">true effect</td>
+<td align="left">0.3</td>
+<td align="left">no</td>
+<td align="left">Is the estimate centred on the truth, and how wide is the interval?</td>
+</tr>
+<tr class="odd">
+<td align="left">shared history</td>
+<td align="left">0</td>
+<td align="left">yes</td>
+<td align="left">
+<code>x</code> and <code>y</code> follow the <em>same</em> tree and map pattern. Can any method tell that from an effect?</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="seven-methods" class="section level2" number="13.4">
+<h2>
+<span class="header-section-number">13.4</span> Seven methods<a class="anchor" aria-label="anchor" href="#seven-methods"><i class="fas fa-link"></i></a>
+</h2>
+<p>One function fits them all to a world and returns each slope with its standard error.</p>
+<div class="sourceCode" id="cb276"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">one_per_family</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">pick</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span>, <span class="va">w</span><span class="op">$</span><span class="va">family</span>,</span>
+<span>                 <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="va">i</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample.int</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">w</span><span class="op">[</span><span class="va">pick</span>, <span class="op">]</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">thinned</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">w</span>, <span class="va">min_km</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">keep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">integer</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample.int</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">km</span><span class="op">[</span><span class="va">i</span>, <span class="va">keep</span><span class="op">]</span> <span class="op">&gt;=</span> <span class="va">min_km</span><span class="op">)</span><span class="op">)</span> <span class="va">keep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">keep</span>, <span class="va">i</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">w</span><span class="op">[</span><span class="va">keep</span>, <span class="op">]</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">fit_all</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ols</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, <span class="va">data</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span>
+<span>  <span class="va">fam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nlme/man/lme.html">lme</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, random <span class="op">=</span> <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">family</span>, data <span class="op">=</span> <span class="va">w</span><span class="op">)</span></span>
+<span>  <span class="va">phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">w</span>, phy <span class="op">=</span> <span class="va">tree</span>, model <span class="op">=</span> <span class="st">"lambda"</span><span class="op">)</span></span>
+<span>  <span class="va">spa</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">lat</span>, <span class="va">lon</span>, bs <span class="op">=</span> <span class="st">"sos"</span>, k <span class="op">=</span> <span class="fl">40</span><span class="op">)</span>,</span>
+<span>             data <span class="op">=</span> <span class="va">w</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span>  <span class="va">jnt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">family</span>, bs <span class="op">=</span> <span class="st">"re"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">lat</span>, <span class="va">lon</span>, bs <span class="op">=</span> <span class="st">"sos"</span>, k <span class="op">=</span> <span class="fl">40</span><span class="op">)</span>,</span>
+<span>             data <span class="op">=</span> <span class="va">w</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span>  <span class="va">est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>    <span class="st">"naive OLS"</span>         <span class="op">=</span> <span class="fu">ols</span><span class="op">(</span><span class="va">w</span><span class="op">)</span>,</span>
+<span>    <span class="st">"one per family"</span>    <span class="op">=</span> <span class="fu">ols</span><span class="op">(</span><span class="fu">one_per_family</span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="st">"thinned to 500 km"</span> <span class="op">=</span> <span class="fu">ols</span><span class="op">(</span><span class="fu">thinned</span><span class="op">(</span><span class="va">w</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="st">"family intercept"</span>  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fam</span><span class="op">)</span><span class="op">$</span><span class="va">tTable</span><span class="op">[</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>    <span class="st">"phylogeny (PGLS)"</span>  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">phy</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>    <span class="st">"space (spline)"</span>    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">spa</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>    <span class="st">"family + space"</span>    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">jnt</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span>, est <span class="op">=</span> <span class="va">est</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, se <span class="op">=</span> <span class="va">est</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The first is the naive regression. The next two are the sampling designs of Chapter <a href="sampling.html#sampling">12</a>. The last four are dependence models from Chapters <a href="phylogeny-engines.html#phylogeny-engines">4</a> and <a href="space-engines.html#space-engines">8</a>, chosen because each fits in a second or two, which matters when it has to be done hundreds of times. None of them is told how the data were made: the phylogenetic model has to estimate λ, the spline has to find its own smoothness, and the joint model has only a family intercept to stand for the whole tree.</p>
+</div>
+<div id="one-world-looked-at-closely" class="section level2" number="13.5">
+<h2>
+<span class="header-section-number">13.5</span> One world, looked at closely<a class="anchor" aria-label="anchor" href="#one-world-looked-at-closely"><i class="fas fa-link"></i></a>
+</h2>
+<p>Before running hundreds, look at one. Build a world with a true slope of 0.3 and fit everything.</p>
+<div class="sourceCode" id="cb277"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
+<span><span class="va">w</span>   <span class="op">&lt;-</span> <span class="fu">simulate_world</span><span class="op">(</span>beta <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
+<span><span class="va">one</span> <span class="op">&lt;-</span> <span class="fu">fit_all</span><span class="op">(</span><span class="va">w</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">one</span><span class="op">[</span><span class="st">"method"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">one</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"est"</span>, <span class="st">"se"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##                              method   est    se
+## naive OLS                 naive OLS 0.343 0.043
+## one per family       one per family 0.606 0.094
+## thinned to 500 km thinned to 500 km 0.380 0.082
+## family intercept   family intercept 0.295 0.043
+## phylogeny (PGLS)   phylogeny (PGLS) 0.355 0.045
+## space (spline)       space (spline) 0.395 0.044
+## family + space       family + space 0.361 0.045</code></pre>
+<div class="sourceCode" id="cb279"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">kind_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">method</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">method</span> <span class="op">==</span> <span class="st">"naive OLS"</span>, <span class="st">"naive"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">method</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"one per family"</span>, <span class="st">"thinned to 500 km"</span><span class="op">)</span>, <span class="st">"sampling"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"+"</span>, <span class="va">method</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="st">"both"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"space"</span>, <span class="va">method</span><span class="op">)</span>, <span class="st">"space"</span>, <span class="st">"ancestry"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">hues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>naive <span class="op">=</span> <span class="st">"grey45"</span>, sampling <span class="op">=</span> <span class="st">"#EDA100"</span>, ancestry <span class="op">=</span> <span class="st">"#1BAF7A"</span>,</span>
+<span>          space <span class="op">=</span> <span class="st">"#2A78D6"</span>, both <span class="op">=</span> <span class="st">"grey10"</span><span class="op">)</span></span>
+<span><span class="va">one</span><span class="op">$</span><span class="va">kind</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">kind_of</span><span class="op">(</span><span class="va">one</span><span class="op">$</span><span class="va">method</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hues</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">w</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey80"</span>, size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">one</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="va">est</span>, colour <span class="op">=</span> <span class="va">kind</span><span class="op">)</span>,</span>
+<span>              linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="fl">0.3</span>, linewidth <span class="op">=</span> <span class="fl">1.1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">hues</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"simulated predictor"</span>, y <span class="op">=</span> <span class="st">"simulated outcome"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:simulation-one-world-plot"></span>
+<span id="fig:simulation-one-world-plot" style="display:block;"></span>
+<img src="figures/13-simulation/one-world-plot-1.png" alt="One simulated world with a true slope of 0.3. Each point is a language. The black line is the truth; the coloured lines are the seven estimates. In a single world every method lands near the truth, which is why one data set can never settle which method to trust." width="710"><p class="caption">
+Figure 13.1: One simulated world with a true slope of 0.3. Each point is a language. The black line is the truth; the coloured lines are the seven estimates. In a single world every method lands near the truth, which is why one data set can never settle which method to trust.
+</p>
+</div>
+</div>
+<div id="three-hundred-worlds" class="section level2" number="13.6">
+<h2>
+<span class="header-section-number">13.6</span> Three hundred worlds<a class="anchor" aria-label="anchor" href="#three-hundred-worlds"><i class="fas fa-link"></i></a>
+</h2>
+<p>Now 100 worlds per scenario. This is the slow part, about five seconds a world, so the results are saved to a file and read back on later runs.</p>
+<div class="sourceCode" id="cb280"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">nsim</span> <span class="op">&lt;-</span> <span class="fl">100</span></span>
+<span><span class="va">scenarios</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  scenario <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"no effect"</span>, <span class="st">"true effect"</span>, <span class="st">"shared history"</span><span class="op">)</span>,</span>
+<span>  beta     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.3</span>, <span class="fl">0</span><span class="op">)</span>,</span>
+<span>  shared   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html">file.exists</a></span><span class="op">(</span><span class="st">"fits/simulation.rds"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">"fits/simulation.rds"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span>  <span class="va">sims</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">scenarios</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">nsim</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="va">w</span> <span class="op">&lt;-</span> <span class="fu">simulate_world</span><span class="op">(</span><span class="va">scenarios</span><span class="op">$</span><span class="va">beta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">scenarios</span><span class="op">$</span><span class="va">shared</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span>scenario <span class="op">=</span> <span class="va">scenarios</span><span class="op">$</span><span class="va">scenario</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, truth <span class="op">=</span> <span class="va">scenarios</span><span class="op">$</span><span class="va">beta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,</span>
+<span>            world <span class="op">=</span> <span class="va">r</span>, <span class="fu">fit_all</span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">sims</span>, <span class="st">"fits/simulation.rds"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Run time.</strong> Three hundred worlds take about 25 minutes. To try the code first, set <code>nsim &lt;- 10</code>; the pattern is already visible, though the percentages will be rough.</p>
+</blockquote>
+<p>For every fit, build the 95% interval and record three facts: whether the interval excludes zero, whether it contains the truth, and how wide it is.</p>
+<div class="sourceCode" id="cb281"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sims</span><span class="op">$</span><span class="va">method</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">sims</span><span class="op">$</span><span class="va">method</span>, levels <span class="op">=</span> <span class="va">one</span><span class="op">$</span><span class="va">method</span><span class="op">)</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">scenario</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">sims</span><span class="op">$</span><span class="va">scenario</span>, levels <span class="op">=</span> <span class="va">scenarios</span><span class="op">$</span><span class="va">scenario</span><span class="op">)</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">lower</span>    <span class="op">&lt;-</span> <span class="va">sims</span><span class="op">$</span><span class="va">est</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">sims</span><span class="op">$</span><span class="va">se</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">upper</span>    <span class="op">&lt;-</span> <span class="va">sims</span><span class="op">$</span><span class="va">est</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">sims</span><span class="op">$</span><span class="va">se</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">reject</span>   <span class="op">&lt;-</span> <span class="va">sims</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span> <span class="op">|</span> <span class="va">sims</span><span class="op">$</span><span class="va">upper</span> <span class="op">&lt;</span> <span class="fl">0</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">covered</span>  <span class="op">&lt;-</span> <span class="va">sims</span><span class="op">$</span><span class="va">lower</span> <span class="op">&lt;=</span> <span class="va">sims</span><span class="op">$</span><span class="va">truth</span> <span class="op">&amp;</span> <span class="va">sims</span><span class="op">$</span><span class="va">truth</span> <span class="op">&lt;=</span> <span class="va">sims</span><span class="op">$</span><span class="va">upper</span></span>
+<span><span class="va">sims</span><span class="op">$</span><span class="va">width</span>    <span class="op">&lt;-</span> <span class="va">sims</span><span class="op">$</span><span class="va">upper</span> <span class="op">-</span> <span class="va">sims</span><span class="op">$</span><span class="va">lower</span></span>
+<span></span>
+<span><span class="va">score</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">est</span>, <span class="va">reject</span>, <span class="va">covered</span>, <span class="va">width</span><span class="op">)</span> <span class="op">~</span> <span class="va">method</span> <span class="op">+</span> <span class="va">scenario</span>,</span>
+<span>                   data <span class="op">=</span> <span class="va">sims</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">score</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mean_estimate"</span>, <span class="st">"share_rejecting"</span>, <span class="st">"coverage"</span>,</span>
+<span>                       <span class="st">"mean_width"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="no-effect-who-cries-wolf" class="section level2" number="13.7">
+<h2>
+<span class="header-section-number">13.7</span> No effect: who cries wolf?<a class="anchor" aria-label="anchor" href="#no-effect-who-cries-wolf"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb282"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">null</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">score</span>, <span class="va">scenario</span> <span class="op">==</span> <span class="st">"no effect"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">null</span><span class="op">[</span><span class="st">"method"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">null</span><span class="op">[</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##              method mean_estimate share_rejecting coverage mean_width
+## 1         naive OLS         0.003            0.17     0.83      0.175
+## 2    one per family         0.000            0.06     0.94      0.380
+## 3 thinned to 500 km        -0.002            0.09     0.91      0.323
+## 4  family intercept         0.002            0.07     0.93      0.176
+## 5  phylogeny (PGLS)         0.001            0.06     0.94      0.176
+## 6    space (spline)         0.000            0.08     0.92      0.174
+## 7    family + space        -0.001            0.06     0.94      0.174</code></pre>
+<p>The true slope is zero, so every rejection is a false alarm, and an honest method raises one in 5% of worlds.</p>
+<div class="sourceCode" id="cb284"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">null</span><span class="op">$</span><span class="va">kind</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">kind_of</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">null</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hues</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">null</span><span class="op">$</span><span class="va">method</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">null</span><span class="op">$</span><span class="va">method</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">sims</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">null</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">share_rejecting</span>, <span class="va">method</span>, colour <span class="op">=</span> <span class="va">kind</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0.05</span>, linetype <span class="op">=</span> <span class="st">"22"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span>, xend <span class="op">=</span> <span class="va">share_rejecting</span>, yend <span class="op">=</span> <span class="va">method</span><span class="op">)</span>,</span>
+<span>               linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">hues</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">v</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"worlds with a false positive"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:simulation-null-plot"></span>
+<span id="fig:simulation-null-plot" style="display:block;"></span>
+<img src="figures/13-simulation/null-plot-1.png" alt="Share of 100 worlds with no effect in which each method reported one at the 5% level. The dashed line is the 5% an honest test should give." width="710"><p class="caption">
+Figure 13.2: Share of 100 worlds with no effect in which each method reported one at the 5% level. The dashed line is the 5% an honest test should give.
+</p>
+</div>
+<p>The naive regression reports an effect in 17% of worlds where there is none. That is Chapter <a href="the-problem.html#the-problem">1</a>’s warning, now measured against a known truth. One language per family brings the rate to 6% and thinning to 9%. The family intercept gives 7%, the phylogenetic regression 6%, the spatial spline 8%, and the model with both 6%.</p>
+<p>Compare each number with 5%, remembering that with 100 worlds a method that is exactly honest will show anything from about 1% to 10% by chance. Every method that does something about dependence, whether by sampling or by modelling, brings the rate back to the neighbourhood of 5%. That includes the models that handle only one kind of dependence, although these worlds have both. A likely reason is the overlap seen in Chapter <a href="joint.html#joint">9</a>: relatives live near each other, so a term for ancestry soaks up much of the spatial dependence and a term for space much of the genealogical.</p>
+</div>
+<div id="a-true-effect-who-finds-it-and-how-precisely" class="section level2" number="13.8">
+<h2>
+<span class="header-section-number">13.8</span> A true effect: who finds it, and how precisely?<a class="anchor" aria-label="anchor" href="#a-true-effect-who-finds-it-and-how-precisely"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb285"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">effect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">score</span>, <span class="va">scenario</span> <span class="op">==</span> <span class="st">"true effect"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">effect</span><span class="op">[</span><span class="st">"method"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">effect</span><span class="op">[</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##               method mean_estimate share_rejecting coverage mean_width
+## 8          naive OLS         0.312            1.00     0.70      0.177
+## 9     one per family         0.316            0.87     0.91      0.382
+## 10 thinned to 500 km         0.309            0.91     0.91      0.325
+## 11  family intercept         0.303            1.00     0.87      0.176
+## 12  phylogeny (PGLS)         0.304            1.00     0.89      0.176
+## 13    space (spline)         0.307            1.00     0.88      0.175
+## 14    family + space         0.302            1.00     0.89      0.174</code></pre>
+<p><code>mean_estimate</code> should be 0.3 and <code>coverage</code> should be 0.95. <code>mean_width</code> is the price: the narrower the interval, the more a method learns from the same world.</p>
+<p>The regression lines show all of this at once. Each thin line is one world’s estimate; the black line is the truth.</p>
+<div class="sourceCode" id="cb287"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sims</span>, <span class="va">scenario</span> <span class="op">==</span> <span class="st">"true effect"</span><span class="op">)</span></span>
+<span><span class="va">lines</span><span class="op">$</span><span class="va">kind</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">kind_of</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">lines</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hues</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">lines</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="va">est</span>, colour <span class="op">=</span> <span class="va">kind</span><span class="op">)</span>,</span>
+<span>              alpha <span class="op">=</span> <span class="fl">0.3</span>, linewidth <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fl">0</span>, slope <span class="op">=</span> <span class="fl">0.3</span>, linewidth <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">hues</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.2</span>, <span class="fl">1.2</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">method</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"simulated predictor"</span>, y <span class="op">=</span> <span class="st">"simulated outcome"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:simulation-effect-lines"></span>
+<span id="fig:simulation-effect-lines" style="display:block;"></span>
+<img src="figures/13-simulation/effect-lines-1.png" alt="Regression lines estimated in 100 worlds with a true slope of 0.3 (black line), one panel per method. A good method gives a tight bundle centred on the black line. The sampling designs are centred but loose: each uses a fraction of the languages." width="710"><p class="caption">
+Figure 13.3: Regression lines estimated in 100 worlds with a true slope of 0.3 (black line), one panel per method. A good method gives a tight bundle centred on the black line. The sampling designs are centred but loose: each uses a fraction of the languages.
+</p>
+</div>
+<p>No method is biased here: every bundle is centred on the truth. They differ in how tight the bundle is and in whether the method knows how tight it is. The naive regression has a narrow stated interval, 0.18 wide on average, but it covers the truth only 70% of the time, so the uncertainty it states is too small. One language per family covers the truth 91% of the time with an interval 0.38 wide. The joint model covers it 89% of the time with an interval 0.17 wide, using every language.</p>
+<p>Balanced samples and dependence models are about equally honest, but the models’ intervals are less than half as wide, and sampling gets its honesty by giving up three quarters of the data. The models’ coverage sits a little under 95%, which is the cost of approximating the truth: none of them was told how these worlds were made.</p>
+</div>
+<div id="shared-history-the-limit-of-every-method" class="section level2" number="13.9">
+<h2>
+<span class="header-section-number">13.9</span> Shared history: the limit of every method<a class="anchor" aria-label="anchor" href="#shared-history-the-limit-of-every-method"><i class="fas fa-link"></i></a>
+</h2>
+<p>In the last scenario there is still no effect, but the predictor and the outcome were shaped by the <em>same</em> inherited and areal pattern. Think of a feature and an environmental variable that both trace where a few big families happen to live.</p>
+<div class="sourceCode" id="cb288"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">shared</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">score</span>, <span class="va">scenario</span> <span class="op">==</span> <span class="st">"shared history"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">shared</span><span class="op">[</span><span class="st">"method"</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">shared</span><span class="op">[</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##               method mean_estimate share_rejecting coverage mean_width
+## 15         naive OLS         0.728               1        0      0.120
+## 16    one per family         0.726               1        0      0.254
+## 17 thinned to 500 km         0.730               1        0      0.219
+## 18  family intercept         0.710               1        0      0.122
+## 19  phylogeny (PGLS)         0.701               1        0      0.124
+## 20    space (spline)         0.710               1        0      0.122
+## 21    family + space         0.701               1        0      0.124</code></pre>
+<div class="sourceCode" id="cb290"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">conf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sims</span>, <span class="va">scenario</span> <span class="op">==</span> <span class="st">"shared history"</span><span class="op">)</span></span>
+<span><span class="va">conf</span><span class="op">$</span><span class="va">kind</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">kind_of</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">conf</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hues</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">conf</span><span class="op">$</span><span class="va">method</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">conf</span><span class="op">$</span><span class="va">method</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">sims</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">conf</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">est</span>, <span class="va">method</span>, colour <span class="op">=</span> <span class="va">kind</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"22"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">0.25</span>, width <span class="op">=</span> <span class="fl">0</span>, alpha <span class="op">=</span> <span class="fl">0.35</span>, size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">hues</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"estimated slope (truth is 0)"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:simulation-shared-plot"></span>
+<span id="fig:simulation-shared-plot" style="display:block;"></span>
+<img src="figures/13-simulation/shared-plot-1.png" alt="Slope estimates in 100 worlds where the true slope is zero (dashed line) but predictor and outcome share one history. Every method lands near 0.7. Neither sampling nor a dependence model moves it by more than a few hundredths." width="710"><p class="caption">
+Figure 13.4: Slope estimates in 100 worlds where the true slope is zero (dashed line) but predictor and outcome share one history. Every method lands near 0.7. Neither sampling nor a dependence model moves it by more than a few hundredths.
+</p>
+</div>
+<p>This figure shows a problem that none of these methods is built to solve. Every one of them, sampling or modelling, treats the dependence between languages as a nuisance that inflates confidence, and none treats it as a <em>common cause</em> of the predictor and the outcome. When it is one, the slope is biased, and no rearrangement of the standard error helps. Every method here reports an effect in every one of the 100 worlds, and none of their intervals ever contains the truth.</p>
+<blockquote>
+<p><strong>What this assumes.</strong> A dependence model assumes that whatever is shared along the tree and the map is unrelated to the predictor. If highland languages have ejectives because of who settled the highlands, a phylogenetic or spatial term will absorb some of that and leave the rest in the slope <span class="citation">(<a href="references.html#ref-hodges2010">Hodges and Reich 2010</a>)</span>. The remedy is to measure the common cause and put it in the regression; a better covariance matrix will not help.</p>
+</blockquote>
+</div>
+<div id="make-it-your-own" class="section level2" number="13.10">
+<h2>
+<span class="header-section-number">13.10</span> Make it your own<a class="anchor" aria-label="anchor" href="#make-it-your-own"><i class="fas fa-link"></i></a>
+</h2>
+<p>The simulation is three short functions, and each choice in them is one you can change.</p>
+<ul>
+<li>
+<strong>How strong is the dependence?</strong> The <code>0.6</code> and <code>0.5</code> in <code>simulate_world()</code> are the standard deviations of the phylogenetic part, the spatial part and the noise. Set the spatial part to zero and the phylogenetic methods should become honest in the first scenario; try it.</li>
+<li>
+<strong>How far does space reach?</strong> The <code>1000</code> in <code>S &lt;- exp(-km / 1000)</code> is the distance, in kilometres, at which spatial correlation has fallen to about a third.</li>
+<li>
+<strong>Which methods?</strong> Add a row to <code>fit_all()</code>. A brms or INLA model works too, at the cost of time; for brms, compile once and refit each world with <code>update(fit, newdata = w)</code>.</li>
+<li>
+<strong>A binary outcome?</strong> Replace the last line of <code>simulate_world()</code> with <code>w$y &lt;- rbinom(n, 1, plogis(-2 + beta * w$x + fy))</code> and switch the models to their logistic versions. Remember from Chapter <a href="phylogeny.html#phylogeny">3</a> that logistic slopes from models with and without latent effects are on different scales, so compare false-positive rates and coverage, not raw estimates.</li>
+</ul>
+<blockquote>
+<p><strong>With your own data.</strong> Swap in your own tree and coordinates and nothing else changes. Running this on your own sample before you analyse it tells you how much to trust each method <em>for your languages</em>, with your family sizes and your geography. The result is worth reporting in a methods section.</p>
+</blockquote>
+</div>
+<div id="what-to-carry-forward-12" class="section level2" number="13.11">
+<h2>
+<span class="header-section-number">13.11</span> What to carry forward<a class="anchor" aria-label="anchor" href="#what-to-carry-forward-12"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Simulating on the real tree and map, with a slope you chose, is the only way to see a method’s error rate. It takes three functions.</li>
+<li>With dependence on both sides, the naive regression finds effects that are not there far more often than 5% of the time.</li>
+<li>Sampling restores honesty by shrinking the data, and pays in interval width. Dependence models restore it while keeping the data. In these worlds even the models with a single dependence term stayed near 5%, probably because ancestry and geography overlap; do not count on that elsewhere.</li>
+<li>No method here can separate an effect from a shared history. That takes measured covariates and an argument.</li>
+</ul>
+</div>
+<div id="further-reading-13" class="section level2" number="13.12">
+<h2>
+<span class="header-section-number">13.12</span> Further reading<a class="anchor" aria-label="anchor" href="#further-reading-13"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>How earlier studies implemented it.</strong> Simulation on a known tree is how phylogenetic comparative methods were validated from the start: <span class="citation">Revell (<a href="references.html#ref-revell2010">2010</a>)</span> for PGLS, <span class="citation">Kissling and Carl (<a href="references.html#ref-kissling2008">2008</a>)</span> for spatial regressions, and <span class="citation">Maddison and FitzJohn (<a href="references.html#ref-maddison2015">2015</a>)</span> for the cases where the tests fail. In linguistics the companion simulation study to this book follows the same design at larger scale, with a simulated world of families and locations and the full set of brms and INLA models.</p>
+<p>Simulation studies are a method with standards of their own.</p>
+<ul>
+<li>
+<strong>Designing and reporting one.</strong> <span class="citation">T. P. Morris et al. (<a href="references.html#ref-morris2019sim">2019</a>)</span> is the standard guide: state the aims, the data-generating mechanisms, the estimands, the methods and the performance measures, and report Monte Carlo error. The percentages in this chapter rest on 100 worlds each and would need more for publication.</li>
+<li>
+<strong>Checking a Bayesian model against itself.</strong> Simulation-based calibration <span class="citation">(<a href="references.html#ref-talts2018">Talts et al. 2018</a>)</span> draws parameters from the prior, simulates data, fits the model and checks that the posteriors are calibrated. It is the right test for the brms models of Chapters <a href="phylogeny.html#phylogeny">3</a> to <a href="joint.html#joint">9</a> and is part of the workflow of <span class="citation">Gelman et al. (<a href="references.html#ref-gelman2020">2020</a>)</span>.</li>
+<li>
+<strong>Earlier simulations of these methods.</strong> <span class="citation">Revell (<a href="references.html#ref-revell2010">2010</a>)</span> simulates PGLS under different amounts of phylogenetic signal; <span class="citation">Kissling and Carl (<a href="references.html#ref-kissling2008">2008</a>)</span> does the same for spatial regressions; <span class="citation">Maddison and FitzJohn (<a href="references.html#ref-maddison2015">2015</a>)</span> and <span class="citation">Uyeda et al. (<a href="references.html#ref-uyeda2018">2018</a>)</span> construct cases where phylogenetic tests fail.</li>
+<li>
+<strong>Shared causes.</strong> The last scenario is spatial confounding in its plainest form. <span class="citation">Hodges and Reich (<a href="references.html#ref-hodges2010">2010</a>)</span> describe it, and <span class="citation">Hanks et al. (<a href="references.html#ref-hanks2015">2015</a>)</span> and <span class="citation">Dupont et al. (<a href="references.html#ref-dupont2022">2022</a>)</span> discuss what can and cannot be done about it.</li>
+</ul>
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></div>
+<div class="next"><a href="where-next.html"><span class="header-section-number">14</span> Where next</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#simulation"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li><a class="nav-link" href="#why-simulate"><span class="header-section-number">13.1</span> Why simulate</a></li>
+<li><a class="nav-link" href="#set-up-11"><span class="header-section-number">13.2</span> Set up</a></li>
+<li><a class="nav-link" href="#a-world-with-a-known-slope"><span class="header-section-number">13.3</span> A world with a known slope</a></li>
+<li><a class="nav-link" href="#seven-methods"><span class="header-section-number">13.4</span> Seven methods</a></li>
+<li><a class="nav-link" href="#one-world-looked-at-closely"><span class="header-section-number">13.5</span> One world, looked at closely</a></li>
+<li><a class="nav-link" href="#three-hundred-worlds"><span class="header-section-number">13.6</span> Three hundred worlds</a></li>
+<li><a class="nav-link" href="#no-effect-who-cries-wolf"><span class="header-section-number">13.7</span> No effect: who cries wolf?</a></li>
+<li><a class="nav-link" href="#a-true-effect-who-finds-it-and-how-precisely"><span class="header-section-number">13.8</span> A true effect: who finds it, and how precisely?</a></li>
+<li><a class="nav-link" href="#shared-history-the-limit-of-every-method"><span class="header-section-number">13.9</span> Shared history: the limit of every method</a></li>
+<li><a class="nav-link" href="#make-it-your-own"><span class="header-section-number">13.10</span> Make it your own</a></li>
+<li><a class="nav-link" href="#what-to-carry-forward-12"><span class="header-section-number">13.11</span> What to carry forward</a></li>
+<li><a class="nav-link" href="#further-reading-13"><span class="header-section-number">13.12</span> Further reading</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Relatives and Neighbours</strong>: Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only" was written by Muhammad Rehan. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

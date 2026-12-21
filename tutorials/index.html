@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Welcome | Relatives and Neighbours</title>
+<meta name="author" content="Muhammad Rehan">
+<meta name="description" content="Follow-along R tutorials on modelling phylogenetic and spatial autocorrelation in cross-linguistic data. Every model is fitted with an existing package.">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Welcome | Relatives and Neighbours">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Follow-along R tutorials on modelling phylogenetic and spatial autocorrelation in cross-linguistic data. Every model is fitted with an existing package.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Welcome | Relatives and Neighbours">
+<meta name="twitter:description" content="Follow-along R tutorials on modelling phylogenetic and spatial autocorrelation in cross-linguistic data. Every model is fitted with an existing package.">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only">Relatives and Neighbours</a>:
+        <small class="text-muted">Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="active" href="index.html">Welcome</a></li>
+<li class="book-part">The problem</li>
+<li><a class="" href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></li>
+<li class="book-part">Phylogeny</li>
+<li><a class="" href="trees.html"><span class="header-section-number">2</span> Trees: the raw material</a></li>
+<li><a class="" href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></li>
+<li><a class="" href="phylogeny-engines.html"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space</li>
+<li><a class="" href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></li>
+<li><a class="" href="space-surface.html"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="" href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></li>
+<li><a class="" href="space-engines.html"><span class="header-section-number">8</span> Space in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space and phylogeny</li>
+<li><a class="" href="joint.html"><span class="header-section-number">9</span> Both at once</a></li>
+<li><a class="" href="joint-engines.html"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="" href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></li>
+<li class="book-part">Sampling and simulation</li>
+<li><a class="" href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></li>
+<li><a class="" href="simulation.html"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li class="book-part">Looking ahead</li>
+<li><a class="" href="where-next.html"><span class="header-section-number">14</span> Where next</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><!--bookdown:title:end--><!--bookdown:title:start--><div id="welcome" class="section level1 unnumbered">
+<h1>Welcome<a class="anchor" aria-label="anchor" href="#welcome"><i class="fas fa-link"></i></a>
+</h1>
+<p>These are follow-along R tutorials on modelling phylogenetic and spatial autocorrelation in cross-linguistic data. Every model is fitted with an existing package, with no custom Stan programs and no long data wrangling. Open R beside this page and type along.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:index-welcome-map"></span>
+<span id="fig:index-welcome-map" style="display:block;"></span>
+<img src="figures/index/welcome-map-1.png" alt="The 500 languages used throughout. Filled symbols have ejective consonants; triangles sit at 1,500 m or above. Inventories from PHOIBLE 2.0, locations from Glottolog." width="710"><p class="caption">
+Figure 0.1: The 500 languages used throughout. Filled symbols have ejective consonants; triangles sit at 1,500 m or above. Inventories from PHOIBLE 2.0, locations from Glottolog.
+</p>
+</div>
+<p>The map shows the problem. Languages with ejectives cluster in the Caucasus, the Ethiopian highlands, southern Africa, the North American Cordillera and the Andes. Neighbours share features through contact and relatives share them through inheritance, so 500 languages carry far less than 500 languages’ worth of independent evidence. A regression that ignores this is too sure of itself. The difficulty is Galton’s problem, as old as cross-cultural statistics <span class="citation">(<a href="references.html#ref-naroll1961">Naroll 1961</a>)</span>, and it has produced a long list of spurious correlations in linguistics <span class="citation">(<a href="references.html#ref-roberts2013">Roberts and Winters 2013</a>; <a href="references.html#ref-ladd2015">Ladd et al. 2015</a>)</span>.</p>
+<p>Each chapter fixes that in one way, with one tool. They share a single running example, so the same slope can be followed from the first model to the last. Read them in order the first time; after that each one stands alone.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Chapter</th>
+<th align="left">What it does</th>
+<th align="left">Fitted with</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">
+<a href="the-problem.html#the-problem">1</a> Seeing the problem</td>
+<td align="left">The naive regression, and how often it cries wolf</td>
+<td align="left">base R, spdep, phytools</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="trees.html#trees">2</a> Trees: the raw material</td>
+<td align="left">Reading, checking, pruning and building a language tree</td>
+<td align="left">ape, phytools</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="phylogeny.html#phylogeny">3</a> Phylogeny as a covariance matrix</td>
+<td align="left">Family intercepts, then a phylogenetic random effect</td>
+<td align="left">brms</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="phylogeny-engines.html#phylogeny-engines">4</a> Phylogeny in other engines</td>
+<td align="left">The same model in INLA and mgcv; PGLS and phylogenetic logistic regression</td>
+<td align="left">INLA, mgcv, phylolm</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="maps.html#maps">5</a> Maps: coordinates, distances, neighbours</td>
+<td align="left">Distances, projections, neighbour graphs and weights</td>
+<td align="left">sf, spdep</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="space-surface.html#space-surface">6</a> Space as a smooth surface</td>
+<td align="left">An approximate Gaussian process over the map</td>
+<td align="left">brms</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="space-neighbours.html#space-neighbours">7</a> Space as a network of neighbours</td>
+<td align="left">ICAR and BYM2 on a neighbour graph</td>
+<td align="left">spdep, brms</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="space-engines.html#space-engines">8</a> Space in other engines</td>
+<td align="left">BYM2 and a surface on the globe in INLA; a spline on the sphere; SAR</td>
+<td align="left">INLA, mgcv, spatialreg</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="joint.html#joint">9</a> Both at once</td>
+<td align="left">Ancestry and geography in one model; every slope compared</td>
+<td align="left">brms</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="joint-engines.html#joint-engines">10</a> Both at once in other engines</td>
+<td align="left">The joint model in INLA and mgcv; every structure in every engine</td>
+<td align="left">INLA, mgcv</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="outcomes.html#outcomes">11</a> Other kinds of outcome</td>
+<td align="left">The joint model for a measurement, a count and ordered classes</td>
+<td align="left">brms</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="sampling.html#sampling">12</a> Sampling instead of modelling</td>
+<td align="left">One language per family, and what it costs</td>
+<td align="left">base R</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<a href="simulation.html#simulation">13</a> Does it recover the truth?</td>
+<td align="left">Every method on simulated data with a known slope</td>
+<td align="left">nlme, phylolm, mgcv</td>
+</tr>
+<tr class="even">
+<td align="left">
+<a href="where-next.html#where-next">14</a> Where next</td>
+<td align="left">What these models leave out, and recent work on each gap</td>
+<td align="left">no code</td>
+</tr>
+</tbody>
+</table></div>
+<p>The book builds in the order phylogeny, space, both. Each of the three parts starts from the raw material, fits the model in brms where every piece is visible, and then repeats it in the faster engines.</p>
+<div id="before-you-start" class="section level2 unnumbered">
+<h2>Before you start<a class="anchor" aria-label="anchor" href="#before-you-start"><i class="fas fa-link"></i></a>
+</h2>
+<p>You need R 4.3 or later. Install the packages once. The first block covers the chapters that need no Bayesian engine; the others add the tree figures, brms and INLA.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ape"</span>, <span class="st">"phytools"</span>, <span class="st">"phylolm"</span>, <span class="st">"nlme"</span>, <span class="st">"sf"</span>, <span class="st">"spdep"</span>,</span>
+<span>                   <span class="st">"spatialreg"</span>, <span class="st">"rnaturalearth"</span>, <span class="st">"rnaturalearthdata"</span>,</span>
+<span>                   <span class="st">"ggplot2"</span>, <span class="st">"mgcv"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># two tree figures use ggtree, from Bioconductor</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
+<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html">install</a></span><span class="op">(</span><span class="st">"ggtree"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># brms compiles its models with Stan, through cmdstanr</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"brms"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"cmdstanr"</span>,</span>
+<span>                 repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"https://stan-dev.r-universe.dev"</span>, <span class="fu"><a href="https://rdrr.io/r/base/options.html">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">cmdstanr</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/cmdstanr/reference/install_cmdstan.html">install_cmdstan</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># INLA lives in its own repository</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"INLA"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                 repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span>,</span>
+<span>                           INLA <span class="op">=</span> <span class="st">"https://inla.r-inla-download.org/R/stable"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>On Windows, <code>cmdstanr</code> needs <a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>; <code><a href="https://mc-stan.org/cmdstanr/reference/install_cmdstan.html">cmdstanr::check_cmdstan_toolchain()</a></code> tells you whether yours is ready.</p>
+<p>Every chapter starts by reading the same two files, straight from this site:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">base</span> <span class="op">&lt;-</span> <span class="st">"https://rehan-muh.github.io/tutorials/data/"</span></span>
+<span><span class="va">d</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"languages.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"glottolog_tree.nwk"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Each chapter has a link at the top to download its code as one R script. The figures use a small ggplot2 theme; your plots will show the same thing in ggplot’s default look. If you want them to match, <a href="scripts/atlas_theme.R">download <code>atlas_theme.R</code></a> and <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> it.</p>
+</div>
+<div id="the-running-example" class="section level2 unnumbered">
+<h2>The running example<a class="anchor" aria-label="anchor" href="#the-running-example"><i class="fas fa-link"></i></a>
+</h2>
+<p>In 2013 Caleb Everett reported that languages spoken at high altitude are more likely to have ejective consonants <span class="citation">(<a href="references.html#ref-everett2013">Everett 2013</a>)</span>, sounds such as [kʼ] and [tʼ] made by compressing air above a closed glottis. The proposed reason is articulatory: thinner air makes the compression cheaper. The claim is a good teaching case because the raw association is strong, the mechanism is plausible, and the data are the kind where relatives and neighbours can manufacture a correlation by themselves.</p>
+<p>The sample is 500 languages drawn at random from the 2,026 in PHOIBLE 2.0 <span class="citation">(<a href="references.html#ref-moran2019">Moran and McCloy 2019</a>)</span> that Glottolog <span class="citation">(<a href="references.html#ref-glottolog">Hammarström et al., n.d.</a>)</span> locates on the map. For each language the file has:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Column</th>
+<th align="left">Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">
+<code>glottocode</code>, <code>name</code>
+</td>
+<td align="left">Glottolog identifier and name</td>
+</tr>
+<tr class="even">
+<td align="left">
+<code>family</code>, <code>macroarea</code>
+</td>
+<td align="left">Top-level Glottolog family and macroarea</td>
+</tr>
+<tr class="odd">
+<td align="left">
+<code>lat</code>, <code>lon</code>
+</td>
+<td align="left">Glottolog’s point location</td>
+</tr>
+<tr class="even">
+<td align="left"><code>elevation</code></td>
+<td align="left">Metres above sea level at that point, from ETOPO1</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>ejectives</code></td>
+<td align="left">1 if the PHOIBLE inventory has at least one ejective consonant</td>
+</tr>
+<tr class="even">
+<td align="left">
+<code>n_consonants</code>, <code>n_vowels</code>
+</td>
+<td align="left">Sizes of the consonant and vowel inventories</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>tone</code></td>
+<td align="left">1 if the inventory lists tones</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tree is Glottolog’s classification turned into a phylogeny. Each family is a clade shaped by Glottolog’s subgroups. Every level of the classification counts as one step, the family itself included, and all languages end at the same height, so two languages share as much of the tree as they share levels of classification. Families join only at the root: Glottolog makes no claim about relationships between families, so languages in different families share no history in this tree.</p>
+<p>Three limits are worth knowing before you read any estimate off these pages. A language is one point, though its speakers occupy an area. The elevation is the height at that point on a grid of about two kilometres <span class="citation">(<a href="references.html#ref-amante2009">Amante and Eakins 2009</a>)</span>. And a classification with conventional branch lengths is a rough stand-in for a dated phylogeny. The tutorials teach the models; they are not a verdict on Everett’s hypothesis. For a fuller reanalysis with genealogical and areal controls, see <span class="citation">Urban and Moran (<a href="references.html#ref-urban2021">2021</a>)</span>.</p>
+<p>The script that builds both files from the sources is <a href="data/make_data.R"><code>make_data.R</code></a>. The files themselves are <a href="data/languages.csv"><code>languages.csv</code></a> and <a href="data/glottolog_tree.nwk"><code>glottolog_tree.nwk</code></a>.</p>
+</div>
+<div id="further-reading" class="section level2 unnumbered">
+<h2>Further reading<a class="anchor" aria-label="anchor" href="#further-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>Each chapter ends with its own list. Four books cover the ground under all of them.</p>
+<ul>
+<li>
+<span class="citation">McElreath (<a href="references.html#ref-mcelreath2020">2020</a>)</span> builds multilevel models, Gaussian processes and phylogenetic regression from first principles, in the same Bayesian style as the brms chapters here.</li>
+<li>
+<span class="citation">Banerjee et al. (<a href="references.html#ref-banerjee2014">2014</a>)</span> is the standard reference for hierarchical spatial models, point-referenced and areal.</li>
+<li>
+<span class="citation">Wood (<a href="references.html#ref-wood2017">2017</a>)</span> is the book behind <code>mgcv</code>, and <span class="citation">Krainski et al. (<a href="references.html#ref-krainski2019">2019</a>)</span> the book behind the SPDE approach in INLA.</li>
+<li>For the typological side of the argument, start with <span class="citation">Ladd et al. (<a href="references.html#ref-ladd2015">2015</a>)</span> on correlational studies and <span class="citation">Guzmán Naranjo and Becker (<a href="references.html#ref-guzman2022">2022</a>)</span> on bias control.</li>
+</ul>
+</div>
+<div id="sources" class="section level2 unnumbered">
+<h2>Sources<a class="anchor" aria-label="anchor" href="#sources"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Moran, Steven and Daniel McCloy (eds.) 2019. <em>PHOIBLE 2.0</em>. Jena: Max Planck Institute for the Science of Human History. CC BY-SA 3.0.</li>
+<li>Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank. <em>Glottolog</em>. Leipzig: Max Planck Institute for Evolutionary Anthropology. CC BY 4.0.</li>
+<li>Amante, Christopher and Barry Eakins 2009. <em>ETOPO1 1 arc-minute global relief model</em>. NOAA. Public domain.</li>
+<li>Everett, Caleb 2013. Evidence for direct geographic influences on linguistic sounds: the case of ejectives. <em>PLoS ONE</em> 8(6): e65275.</li>
+</ul>
+<p>These tutorials are a companion to <em>Modeling spatial and phylogenetic autocorrelation in linguistic typology</em> by Muhammad Rehan.</p>
+
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="empty"></div>
+<div class="next"><a href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#welcome">Welcome</a></li>
+<li><a class="nav-link" href="#before-you-start">Before you start</a></li>
+<li><a class="nav-link" href="#the-running-example">The running example</a></li>
+<li><a class="nav-link" href="#further-reading">Further reading</a></li>
+<li><a class="nav-link" href="#sources">Sources</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Relatives and Neighbours</strong>: Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only" was written by Muhammad Rehan. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

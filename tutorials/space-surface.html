@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>6 Space as a smooth surface | Relatives and Neighbours</title>
+<meta name="author" content="Muhammad Rehan">
+<meta name="description" content="Let a Gaussian process draw a smooth surface over the map, so that nearby languages are pulled towards the same baseline.  Fitted with brmsModel fitting about 5 minutes, plus 5 for an optional...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="6 Space as a smooth surface | Relatives and Neighbours">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Let a Gaussian process draw a smooth surface over the map, so that nearby languages are pulled towards the same baseline.  Fitted with brmsModel fitting about 5 minutes, plus 5 for an optional...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6 Space as a smooth surface | Relatives and Neighbours">
+<meta name="twitter:description" content="Let a Gaussian process draw a smooth surface over the map, so that nearby languages are pulled towards the same baseline.  Fitted with brmsModel fitting about 5 minutes, plus 5 for an optional...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only">Relatives and Neighbours</a>:
+        <small class="text-muted">Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li class="book-part">The problem</li>
+<li><a class="" href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></li>
+<li class="book-part">Phylogeny</li>
+<li><a class="" href="trees.html"><span class="header-section-number">2</span> Trees: the raw material</a></li>
+<li><a class="" href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></li>
+<li><a class="" href="phylogeny-engines.html"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space</li>
+<li><a class="" href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></li>
+<li><a class="active" href="space-surface.html"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="" href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></li>
+<li><a class="" href="space-engines.html"><span class="header-section-number">8</span> Space in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space and phylogeny</li>
+<li><a class="" href="joint.html"><span class="header-section-number">9</span> Both at once</a></li>
+<li><a class="" href="joint-engines.html"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="" href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></li>
+<li class="book-part">Sampling and simulation</li>
+<li><a class="" href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></li>
+<li><a class="" href="simulation.html"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li class="book-part">Looking ahead</li>
+<li><a class="" href="where-next.html"><span class="header-section-number">14</span> Where next</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="space-surface" class="section level1" number="6">
+<h1>
+<span class="header-section-number">6</span> Space as a smooth surface<a class="anchor" aria-label="anchor" href="#space-surface"><i class="fas fa-link"></i></a>
+</h1>
+<p class="lede">
+Let a Gaussian process draw a smooth surface over the map, so that nearby languages are pulled towards the same baseline.
+</p>
+<p class="chapter-meta">
+<span><b>Fitted with</b> brms</span><span><b>Model fitting</b> about 5 minutes, plus 5 for an optional check</span><span><b>Packages</b> <code>ape</code> <code>brms</code> <code>sf</code> <code>spdep</code> <code>rnaturalearth</code> <code>ggplot2</code></span><span><a href="scripts/06-space-surface.R">Download the R script</a></span>
+</p>
+<div id="set-up-4" class="section level2" number="6.1">
+<h2>
+<span class="header-section-number">6.1</span> Set up<a class="anchor" aria-label="anchor" href="#set-up-4"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb142"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms">brms</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/">sf</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-spatial/spdep/">spdep</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/rnaturalearth/">rnaturalearth</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">base</span> <span class="op">&lt;-</span> <span class="st">"https://rehan-muh.github.io/tutorials/data/"</span></span>
+<span><span class="va">d</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"languages.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">elev_km</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">elevation</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>mc.cores <span class="op">=</span> <span class="fl">4</span>, brms.backend <span class="op">=</span> <span class="st">"cmdstanr"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"fits"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="the-idea" class="section level2" number="6.2">
+<h2>
+<span class="header-section-number">6.2</span> The idea<a class="anchor" aria-label="anchor" href="#the-idea"><i class="fas fa-link"></i></a>
+</h2>
+<p>Chapter <a href="phylogeny.html#phylogeny">3</a> said that languages are alike to the degree that they share ancestry. This chapter says that languages are alike to the degree that they are close on the ground, whoever their ancestors were.</p>
+<p>A Gaussian process (GP) turns that sentence into a model <span class="citation">(<a href="references.html#ref-rasmussen2006">Rasmussen and Williams 2006</a>)</span>. It adds to the regression an unknown surface <span class="math inline">\(f\)</span> over the map,</p>
+<p><span class="math display">\[\text{logit}\,\Pr(\text{ejectives}_i) = \alpha + \beta\,\text{elevation}_i + f(\text{location}_i),\]</span></p>
+<p>and assumes only that <span class="math inline">\(f\)</span> is smooth: its values at two places are correlated, and the correlation fades with the distance between them. Two numbers govern it. The <strong>length-scale</strong> is how far you must travel before the surface is free to change. The <strong>standard deviation</strong> is how far the surface strays from zero. Both are estimated.</p>
+<p>Where the model sees a cluster of ejective languages, it can raise the surface there and explain the cluster by location. The slope for elevation then has to come from what the surface leaves over, which is the differences between neighbours at different heights.</p>
+</div>
+<div id="coordinates-the-model-can-measure-with" class="section level2" number="6.3">
+<h2>
+<span class="header-section-number">6.3</span> Coordinates the model can measure with<a class="anchor" aria-label="anchor" href="#coordinates-the-model-can-measure-with"><i class="fas fa-link"></i></a>
+</h2>
+<p>A GP needs distances, and longitude and latitude are angles. A degree of longitude is 111 km at the equator and 56 km at 60° north. So first project the points to a flat map on which distances are roughly right. Equal Earth is a reasonable choice for a world sample. The units are converted to thousands of kilometres to keep the numbers small.</p>
+<div class="sourceCode" id="cb143"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html">st_as_sf</a></span><span class="op">(</span><span class="va">d</span>, coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span><span class="op">)</span></span>
+<span><span class="va">xy</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_coordinates.html">st_coordinates</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_transform.html">st_transform</a></span><span class="op">(</span><span class="va">pts</span>, <span class="st">"+proj=eqearth"</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1e6</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span></span></code></pre></div>
+<blockquote>
+<p><strong>What this assumes.</strong> A flat map cannot keep every distance true, and this one is cut at the 180th meridian, so languages on either side of the Bering Strait look far apart. For this sample almost nothing depends on that. Chapter <a href="space-engines.html#space-engines">8</a> fits surfaces on the sphere itself.</p>
+</blockquote>
+</div>
+<div id="fitting-it" class="section level2" number="6.4">
+<h2>
+<span class="header-section-number">6.4</span> Fitting it<a class="anchor" aria-label="anchor" href="#fitting-it"><i class="fas fa-link"></i></a>
+</h2>
+<p>An exact GP over 500 points is slow, because the model must work with a 500 by 500 matrix at every step. brms offers an approximation that builds the surface from a fixed set of smooth waves, known as a Hilbert-space GP <span class="citation">(<a href="references.html#ref-solin2020">Solin and Särkkä 2020</a>; <a href="references.html#ref-riutort2023">Riutort-Mayol et al. 2023</a>)</span>. You ask for it by giving <code><a href="https://paulbuerkner.com/brms/reference/gp.html">gp()</a></code> the argument <code>k</code>, the number of waves in each direction.</p>
+<div class="sourceCode" id="cb144"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">priors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu">normal</span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">b</span><span class="op">)</span> <span class="op">+</span></span>
+<span>          <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sdgp</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">m_gp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gp.html">gp</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, k <span class="op">=</span> <span class="fl">20</span>, c <span class="op">=</span> <span class="fl">5</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>            data <span class="op">=</span> <span class="va">d</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>, prior <span class="op">=</span> <span class="va">priors</span>,</span>
+<span>            control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>adapt_delta <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span>,</span>
+<span>            seed <span class="op">=</span> <span class="fl">1</span>, file <span class="op">=</span> <span class="st">"fits/m_gp"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  Family: bernoulli 
+##   Links: mu = logit 
+## Formula: ejectives ~ elev_km + gp(x, y, k = 20, c = 5/4) 
+##    Data: d (Number of observations: 500) 
+##   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+##          total post-warmup draws = 4000
+## 
+## Gaussian Process Hyperparameters:
+##              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+## sdgp(gpxy)       4.52      1.32     2.51     7.65 1.00     2095     2814
+## lscale(gpxy)     0.05      0.02     0.02     0.10 1.00     2517     2528
+## 
+## Regression Coefficients:
+##           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+## Intercept    -4.55      1.21    -7.21    -2.38 1.00     2474     1826
+## elev_km       1.13      0.27     0.65     1.69 1.00     5418     2822
+## 
+## Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
+## and Tail_ESS are effective sample size measures, and Rhat is the potential
+## scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
+<p>The pieces of the call:</p>
+<ul>
+<li>
+<code>gp(x, y)</code> asks for one surface over both coordinates, with a single length-scale.</li>
+<li>
+<code>k = 20</code> uses 20 waves in each direction, 400 in all. More waves can follow a wigglier surface and cost more time.</li>
+<li>
+<code>c = 5/4</code> extends the area the waves cover a little beyond the data, which keeps the approximation accurate near the edges. It is the usual value.</li>
+<li>
+<code>prior(exponential(1), class = sdgp)</code> is the same prior as in Chapter <a href="phylogeny.html#phylogeny">3</a>, now on the standard deviation of the surface.</li>
+<li>
+<code>adapt_delta = 0.95</code> makes the sampler take smaller steps. GPs often need it; if brms warns about divergent transitions, raise it towards 0.99.</li>
+</ul>
+<p>In the output, <code>sdgp</code> is the standard deviation of the surface and <code>lscale</code> its length-scale. brms rescales the coordinates so that the largest distance in the data is 1, so <code>lscale</code> is a fraction of that distance.</p>
+<div class="sourceCode" id="cb146"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">max_dist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="va">xy</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fl">1000</span>        <span class="co"># in km</span></span>
+<span><span class="va">ls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/posterior_summary.html">posterior_summary</a></span><span class="op">(</span><span class="va">m_gp</span>, variable <span class="op">=</span> <span class="st">"lscale_gpxy"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">ls</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Estimate"</span>, <span class="st">"Q2.5"</span>, <span class="st">"Q97.5"</span><span class="op">)</span><span class="op">]</span> <span class="op">*</span> <span class="va">max_dist</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Estimate     Q2.5    Q97.5 
+##     1602      732     3010</code></pre>
+<p>The surface changes over distances of that order, in kilometres. That is the scale of regions rather than continents.</p>
+</div>
+<div id="was-k-large-enough" class="section level2" number="6.5">
+<h2>
+<span class="header-section-number">6.5</span> Was <code>k</code> large enough?<a class="anchor" aria-label="anchor" href="#was-k-large-enough"><i class="fas fa-link"></i></a>
+</h2>
+<p><code>k</code> is a setting that you choose, and too small a <code>k</code> silently flattens the surface. The shorter the length-scale, the more waves are needed to draw it. A quick rule, simplified from <span class="citation">Riutort-Mayol et al. (<a href="references.html#ref-riutort2023">2023</a>)</span>: the estimated <code>lscale</code> should stay above <code>c / k</code>. Here <code>c / k</code> is 0.062 and the estimate is 0.05, a little under. That is a warning sign, but the rule alone does not settle it.</p>
+<p>The direct check is to fit again with other values of <code>k</code> and see whether anything you care about moves. Fit a coarser surface with 12 waves a side and a finer one with 28. The finer one has 784 waves and takes about five minutes; skip it if you are following along for the first time.</p>
+<div class="sourceCode" id="cb148"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m_gp12</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gp.html">gp</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, k <span class="op">=</span> <span class="fl">12</span>, c <span class="op">=</span> <span class="fl">5</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>              data <span class="op">=</span> <span class="va">d</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>, prior <span class="op">=</span> <span class="va">priors</span>,</span>
+<span>              control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>adapt_delta <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span>,</span>
+<span>              seed <span class="op">=</span> <span class="fl">1</span>, file <span class="op">=</span> <span class="st">"fits/m_gp12"</span><span class="op">)</span></span>
+<span><span class="va">m_gp28</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gp.html">gp</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, k <span class="op">=</span> <span class="fl">28</span>, c <span class="op">=</span> <span class="fl">5</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>              data <span class="op">=</span> <span class="va">d</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>, prior <span class="op">=</span> <span class="va">priors</span>,</span>
+<span>              control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>adapt_delta <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span>,</span>
+<span>              seed <span class="op">=</span> <span class="fl">1</span>, file <span class="op">=</span> <span class="st">"fits/m_gp28"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html">fixef</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Estimate"</span>, <span class="st">"Est.Error"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>    lscale <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/posterior_summary.html">posterior_summary</a></span><span class="op">(</span><span class="va">m</span>, variable <span class="op">=</span> <span class="st">"lscale_gpxy"</span><span class="op">)</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="st">"k = 12"</span> <span class="op">=</span> <span class="fu">check</span><span class="op">(</span><span class="va">m_gp12</span><span class="op">)</span>,</span>
+<span>            <span class="st">"k = 20"</span> <span class="op">=</span> <span class="fu">check</span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span>,</span>
+<span>            <span class="st">"k = 28"</span> <span class="op">=</span> <span class="fu">check</span><span class="op">(</span><span class="va">m_gp28</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##        Estimate Est.Error lscale
+## k = 12     0.90      0.22   0.08
+## k = 20     1.13      0.27   0.05
+## k = 28     1.21      0.31   0.04</code></pre>
+<p>Read down the columns. From 12 to 20 waves the slope moves by almost a full standard error, so 12 was too few, and nothing in that fit’s own output would have told you. From 20 to 28 it moves by about a quarter of a standard error. The length-scale is still creeping down, because the ejective clusters are small and tight, and a surface that follows them closely needs a great many waves.</p>
+<p>So <code>k = 20</code> is adequate for the slope, which is what this series is after, and the rest of the chapters use it. If the surface itself were your result, you would want a finer one, or one of the methods in Chapter <a href="space-engines.html#space-engines">8</a>, which handle short ranges with less effort. Either way, the comparison is worth a line in a methods section: say which <code>k</code> you used and that the result held at a larger one.</p>
+<blockquote>
+<p><strong>Watch out.</strong> If brms prints warnings about divergent transitions for a GP, the surface is usually being asked to do something the data do not pin down. Raise <code>adapt_delta</code> towards 0.99 first. If they persist, tighten the prior on <code>sdgp</code>.</p>
+</blockquote>
+</div>
+<div id="what-the-surface-looks-like" class="section level2" number="6.6">
+<h2>
+<span class="header-section-number">6.6</span> What the surface looks like<a class="anchor" aria-label="anchor" href="#what-the-surface-looks-like"><i class="fas fa-link"></i></a>
+</h2>
+<p><code><a href="https://rdrr.io/r/stats/fitted.values.html">fitted()</a></code> with elevation set to zero returns the baseline the model assigns to each location: intercept plus surface, with altitude taken out. Plotted on the map, it shows where the model expects ejectives at sea level.</p>
+<div class="sourceCode" id="cb150"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sea_level</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html">transform</a></span><span class="op">(</span><span class="va">d</span>, elev_km <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">m_gp</span>, newdata <span class="op">=</span> <span class="va">sea_level</span><span class="op">)</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">world</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/rnaturalearth/reference/ne_countries.html">ne_countries</a></span><span class="op">(</span>scale <span class="op">=</span> <span class="st">"small"</span>, returnclass <span class="op">=</span> <span class="st">"sf"</span><span class="op">)</span></span>
+<span><span class="va">pts</span><span class="op">$</span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">baseline</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsf.html">geom_sf</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">world</span>, fill <span class="op">=</span> <span class="st">"grey94"</span>, colour <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsf.html">geom_sf</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">pts</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">pts</span><span class="op">$</span><span class="va">baseline</span><span class="op">)</span>, <span class="op">]</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="va">baseline</span><span class="op">)</span>,</span>
+<span>          size <span class="op">=</span> <span class="fl">1.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html">scale_colour_viridis_c</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"baseline probability"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsf.html">coord_sf</a></span><span class="op">(</span>crs <span class="op">=</span> <span class="st">"+proj=eqearth"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:space-surface-surface"></span>
+<span id="fig:space-surface-surface" style="display:block;"></span>
+<img src="figures/06-space-surface/surface-1.png" alt="The spatial baseline at each language's location: the probability of ejectives the model expects there at sea level. The surface rises over the same regions where the map in an earlier chapter showed clusters." width="710"><p class="caption">
+Figure 6.1: The spatial baseline at each language’s location: the probability of ejectives the model expects there at sea level. The surface rises over the same regions where the map in Chapter <a href="the-problem.html#the-problem">1</a> showed clusters.
+</p>
+</div>
+</div>
+<div id="did-it-work" class="section level2" number="6.7">
+<h2>
+<span class="header-section-number">6.7</span> Did it work?<a class="anchor" aria-label="anchor" href="#did-it-work"><i class="fas fa-link"></i></a>
+</h2>
+<p>In Chapter <a href="the-problem.html#the-problem">1</a> the residuals of the naive model had a Moran’s I of 0.44. Run the same test on the residuals of this model, with the same neighbours.</p>
+<div class="sourceCode" id="cb151"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">nb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/spdep/reference/knn2nb.html">knn2nb</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/spdep/reference/knearneigh.html">knearneigh</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"lon"</span>, <span class="st">"lat"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, k <span class="op">=</span> <span class="fl">5</span>, longlat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">lw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/spdep/reference/nb2listw.html">nb2listw</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/spdep/reference/testnb.html">make.sym.nb</a></span><span class="op">(</span><span class="va">nb</span><span class="op">)</span>, style <span class="op">=</span> <span class="st">"W"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">ejectives</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">p</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span>        <span class="co"># Pearson residuals</span></span>
+<span><span class="va">after</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/spdep/reference/moran.mc.html">moran.mc</a></span><span class="op">(</span><span class="va">res</span>, <span class="va">lw</span>, nsim <span class="op">=</span> <span class="fl">999</span><span class="op">)</span></span>
+<span><span class="va">after</span></span></code></pre></div>
+<pre><code>## 
+##  Monte-Carlo simulation of Moran I
+## 
+## data:  res 
+## weights: lw  
+## number of simulations + 1: 1000 
+## 
+## statistic = 0.06, observed rank = 989, p-value = 0.01
+## alternative hypothesis: greater</code></pre>
+<p>Moran’s I has dropped from 0.44 to 0.06. A trace of spatial pattern is still detectable, but the surface has absorbed nearly all of it. What is left unexplained about one language now says very little about what is left unexplained about its neighbours.</p>
+<p>And the slope:</p>
+<div class="sourceCode" id="cb153"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html">fixef</a></span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  Estimate Est.Error      Q2.5     Q97.5 
+##      1.13      0.27      0.65      1.69</code></pre>
+<p>As in Chapter <a href="phylogeny.html#phylogeny">3</a>, compare the interval with the naive one (0.55 to 1.13), not the raw estimate; the note there about slopes in models with latent effects applies here too.</p>
+</div>
+<div id="the-regression-line-1" class="section level2" number="6.8">
+<h2>
+<span class="header-section-number">6.8</span> The regression line<a class="anchor" aria-label="anchor" href="#the-regression-line-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Draw the model’s regression line beside the naive one. As in Chapter <a href="phylogeny.html#phylogeny">3</a>, the fair comparison is the line averaged over the sample: keep each language’s own spatial effect, move all 500 languages to the same elevation, and take the share expected to have ejectives.</p>
+<div class="sourceCode" id="cb155"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span>
+<span><span class="va">x</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4.5</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
+<span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">m0</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span><span class="op">)</span>, se.fit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, model <span class="op">=</span> <span class="st">"naive glm"</span>, p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">pr</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span>,</span>
+<span>                    lo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">pr</span><span class="op">$</span><span class="va">fit</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">pr</span><span class="op">$</span><span class="va">se.fit</span><span class="op">)</span>,</span>
+<span>                    hi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">pr</span><span class="op">$</span><span class="va">fit</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">pr</span><span class="op">$</span><span class="va">se.fit</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">b</span>      <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_df.html">as_draws_df</a></span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span><span class="op">$</span><span class="va">b_elev_km</span></span>
+<span><span class="va">eta</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/rstantools/reference/posterior_linpred.html">posterior_linpred</a></span><span class="op">(</span><span class="va">m_gp</span><span class="op">)</span>        <span class="co"># draws by languages, logit scale</span></span>
+<span><span class="va">at_sea</span> <span class="op">&lt;-</span> <span class="va">eta</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/outer.html">outer</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span><span class="op">)</span>      <span class="co"># every language moved to 0 km</span></span>
+<span><span class="va">p</span>      <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="kw">function</span><span class="op">(</span><span class="va">xi</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">rowMeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">at_sea</span> <span class="op">+</span> <span class="va">b</span> <span class="op">*</span> <span class="va">xi</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">model</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, model <span class="op">=</span> <span class="st">"spatial surface (GP)"</span>,</span>
+<span>                     p  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">colMeans</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span>,</span>
+<span>                     lo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.025</span><span class="op">)</span>,</span>
+<span>                     hi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">naive</span>, <span class="va">model</span><span class="op">)</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">elev_km</span>, <span class="va">p</span>, colour <span class="op">=</span> <span class="va">model</span>, fill <span class="op">=</span> <span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html">geom_ribbon</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">lo</span>, ymax <span class="op">=</span> <span class="va">hi</span><span class="op">)</span>, alpha <span class="op">=</span> <span class="fl">0.15</span>, colour <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"grey40"</span>, <span class="st">"#2A78D6"</span><span class="op">)</span>,</span>
+<span>                      aesthetics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"colour"</span>, <span class="st">"fill"</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"elevation (km)"</span>, y <span class="op">=</span> <span class="st">"probability of ejectives"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:space-surface-lines"></span>
+<span id="fig:space-surface-lines" style="display:block;"></span>
+<img src="figures/06-space-surface/lines-1.png" alt="The naive regression line (grey) and the line from the spatial model averaged over the sample (blue), with 95% bands. The two agree in the lowlands. At altitude the spatial model's line is lower and its band is wider, because highland languages with ejectives sit in a few neighbourhoods." width="710"><p class="caption">
+Figure 6.2: The naive regression line (grey) and the line from the spatial model averaged over the sample (blue), with 95% bands. The two agree in the lowlands. At altitude the spatial model’s line is lower and its band is wider, because highland languages with ejectives sit in a few neighbourhoods.
+</p>
+</div>
+</div>
+<div id="variations" class="section level2" number="6.9">
+<h2>
+<span class="header-section-number">6.9</span> Variations<a class="anchor" aria-label="anchor" href="#variations"><i class="fas fa-link"></i></a>
+</h2>
+<p>The default kernel produces very smooth surfaces, and contact zones can have sharper edges than that. <code>gp(x, y, k = 20, c = 5/4, cov = "matern32")</code> uses a Matérn kernel, which allows them. It needs brms 2.23 or later.</p>
+<p>You can also use a spline in place of the GP. <code>s(lat, lon, bs = "sos")</code> in the same formula fits a spline on the sphere, with no projection. It samples faster and answers the same question; Chapter <a href="space-engines.html#space-engines">8</a> covers it in its home package.</p>
+<blockquote>
+<p><strong>With your own data.</strong> For a sample from one region, project to a local coordinate system (a UTM zone, or an equal-area projection centred on your area) and the flat-map caveat mostly disappears. If several languages share one location, the GP treats them as the same place, which is what you want.</p>
+</blockquote>
+</div>
+<div id="what-to-carry-forward-5" class="section level2" number="6.10">
+<h2>
+<span class="header-section-number">6.10</span> What to carry forward<a class="anchor" aria-label="anchor" href="#what-to-carry-forward-5"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>A spatial regression in brms is one extra term: <code>gp(x, y, k = , c = 5/4)</code> on projected coordinates.</li>
+<li>Check <code>k</code> against the estimated length-scale, and check the residuals with Moran’s I.</li>
+<li>The surface describes where the feature clusters but cannot say why, because contact, shared environment and unrecorded ancestry all look the same to it. A surface can also compete with the predictor itself when the predictor varies smoothly over the map, a problem known as spatial confounding <span class="citation">(<a href="references.html#ref-hodges2010">Hodges and Reich 2010</a>)</span>.</li>
+</ul>
+<p>A GP treats space as continuous. Chapter <a href="space-neighbours.html#space-neighbours">7</a> takes the other view, where space is a network and each language depends on its neighbours.</p>
+</div>
+<div id="further-reading-6" class="section level2" number="6.11">
+<h2>
+<span class="header-section-number">6.11</span> Further reading<a class="anchor" aria-label="anchor" href="#further-reading-6"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>How earlier studies implemented it.</strong> A Gaussian process over coordinates is recent in typology. <span class="citation">Guzmán Naranjo and Becker (<a href="references.html#ref-guzman2022">2022</a>)</span> use one in brms, with an exact kernel on small samples and approximations on larger ones, and argue that it should replace macro-area intercepts. <span class="citation"><span class="nocase">Skirgård et al.</span> (<a href="references.html#ref-skirgard2023">2023</a>)</span> use the same idea with the kernel’s parameters fixed in advance, so that it becomes a known spatial covariance matrix. In dialectology the equivalent tool has been a geographic smooth in a GAM <span class="citation">(<a href="references.html#ref-wieling2011">Wieling et al. 2011</a>)</span>. Chapter <a href="maps.html#maps">5</a> sketches the longer history of areas as grouping factors.</p>
+<p>An approximate Gaussian process on a flat map is the simplest version of a large family.</p>
+<ul>
+<li>
+<strong>The approximation used here.</strong> <span class="citation">Riutort-Mayol et al. (<a href="references.html#ref-riutort2023">2023</a>)</span> give the diagnostics for choosing the number of basis functions and the boundary factor, in more detail than the rule of thumb in this chapter.</li>
+<li>
+<strong>Scaling to thousands of points.</strong> Nearest-neighbour Gaussian processes <span class="citation">(<a href="references.html#ref-datta2016">Datta et al. 2016</a>)</span> and Vecchia approximations <span class="citation">(<a href="references.html#ref-katzfuss2021">Katzfuss and Guinness 2021</a>)</span> keep the model exact in spirit and sparse in computation. <span class="citation"><span class="nocase">Heaton et al.</span> (<a href="references.html#ref-heaton2019">2019</a>)</span> compare the main approaches on the same large data set.</li>
+<li>
+<strong>Surfaces on the globe.</strong> A kernel that respects the sphere avoids the projection altogether; <span class="citation">Borovitskiy et al. (<a href="references.html#ref-borovitskiy2020">2020</a>)</span> construct Matérn processes on curved spaces. Chapter <a href="space-engines.html#space-engines">8</a> does the practical version with an SPDE mesh.</li>
+<li>
+<strong>Spatial confounding.</strong> When the predictor is itself smooth over the map, a spatial term can change the slope in ways that are hard to predict <span class="citation">(<a href="references.html#ref-hodges2010">Hodges and Reich 2010</a>)</span>. <span class="citation">Hanks et al. (<a href="references.html#ref-hanks2015">2015</a>)</span> and <span class="citation">Dupont et al. (<a href="references.html#ref-dupont2022">2022</a>)</span> discuss what the slope then means and offer remedies.</li>
+<li>
+<strong>Areas as discrete objects.</strong> If the question is where contact areas are, not how to adjust for them, a mixture model that infers the areas is the better tool: <span class="citation">Ranacher et al. (<a href="references.html#ref-ranacher2021">2021</a>)</span> do this for languages.</li>
+</ul>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></div>
+<div class="next"><a href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#space-surface"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="nav-link" href="#set-up-4"><span class="header-section-number">6.1</span> Set up</a></li>
+<li><a class="nav-link" href="#the-idea"><span class="header-section-number">6.2</span> The idea</a></li>
+<li><a class="nav-link" href="#coordinates-the-model-can-measure-with"><span class="header-section-number">6.3</span> Coordinates the model can measure with</a></li>
+<li><a class="nav-link" href="#fitting-it"><span class="header-section-number">6.4</span> Fitting it</a></li>
+<li><a class="nav-link" href="#was-k-large-enough"><span class="header-section-number">6.5</span> Was k large enough?</a></li>
+<li><a class="nav-link" href="#what-the-surface-looks-like"><span class="header-section-number">6.6</span> What the surface looks like</a></li>
+<li><a class="nav-link" href="#did-it-work"><span class="header-section-number">6.7</span> Did it work?</a></li>
+<li><a class="nav-link" href="#the-regression-line-1"><span class="header-section-number">6.8</span> The regression line</a></li>
+<li><a class="nav-link" href="#variations"><span class="header-section-number">6.9</span> Variations</a></li>
+<li><a class="nav-link" href="#what-to-carry-forward-5"><span class="header-section-number">6.10</span> What to carry forward</a></li>
+<li><a class="nav-link" href="#further-reading-6"><span class="header-section-number">6.11</span> Further reading</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Relatives and Neighbours</strong>: Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only" was written by Muhammad Rehan. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

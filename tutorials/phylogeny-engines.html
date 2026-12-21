@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>4 Phylogeny in INLA, mgcv and by maximum likelihood | Relatives and Neighbours</title>
+<meta name="author" content="Muhammad Rehan">
+<meta name="description" content="Fit the phylogenetic model of the last chapter again with INLA and with mgcv in seconds, then meet the classical versions, PGLS and phylogenetic logistic regression, and see where the engines...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="4 Phylogeny in INLA, mgcv and by maximum likelihood | Relatives and Neighbours">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Fit the phylogenetic model of the last chapter again with INLA and with mgcv in seconds, then meet the classical versions, PGLS and phylogenetic logistic regression, and see where the engines...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4 Phylogeny in INLA, mgcv and by maximum likelihood | Relatives and Neighbours">
+<meta name="twitter:description" content="Fit the phylogenetic model of the last chapter again with INLA and with mgcv in seconds, then meet the classical versions, PGLS and phylogenetic logistic regression, and see where the engines...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only">Relatives and Neighbours</a>:
+        <small class="text-muted">Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li class="book-part">The problem</li>
+<li><a class="" href="the-problem.html"><span class="header-section-number">1</span> Seeing the problem</a></li>
+<li class="book-part">Phylogeny</li>
+<li><a class="" href="trees.html"><span class="header-section-number">2</span> Trees: the raw material</a></li>
+<li><a class="" href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></li>
+<li><a class="active" href="phylogeny-engines.html"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space</li>
+<li><a class="" href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></li>
+<li><a class="" href="space-surface.html"><span class="header-section-number">6</span> Space as a smooth surface</a></li>
+<li><a class="" href="space-neighbours.html"><span class="header-section-number">7</span> Space as a network of neighbours</a></li>
+<li><a class="" href="space-engines.html"><span class="header-section-number">8</span> Space in INLA, mgcv and by maximum likelihood</a></li>
+<li class="book-part">Space and phylogeny</li>
+<li><a class="" href="joint.html"><span class="header-section-number">9</span> Both at once</a></li>
+<li><a class="" href="joint-engines.html"><span class="header-section-number">10</span> Both at once in INLA and mgcv</a></li>
+<li><a class="" href="outcomes.html"><span class="header-section-number">11</span> Other kinds of outcome</a></li>
+<li class="book-part">Sampling and simulation</li>
+<li><a class="" href="sampling.html"><span class="header-section-number">12</span> Sampling instead of modelling</a></li>
+<li><a class="" href="simulation.html"><span class="header-section-number">13</span> Does it recover the truth?</a></li>
+<li class="book-part">Looking ahead</li>
+<li><a class="" href="where-next.html"><span class="header-section-number">14</span> Where next</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="phylogeny-engines" class="section level1" number="4">
+<h1>
+<span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood<a class="anchor" aria-label="anchor" href="#phylogeny-engines"><i class="fas fa-link"></i></a>
+</h1>
+<p class="lede">
+Fit the phylogenetic model of the last chapter again with INLA and with mgcv in seconds, then meet the classical versions, PGLS and phylogenetic logistic regression, and see where the engines agree.
+</p>
+<p class="chapter-meta">
+<span><b>Fitted with</b> INLA, mgcv, phylolm</span><span><b>Model fitting</b> under a minute</span><span><b>Packages</b> <code>ape</code> <code>INLA</code> <code>mgcv</code> <code>phylolm</code> <code>brms</code> <code>ggplot2</code></span><span><a href="scripts/04-phylogeny-engines.R">Download the R script</a></span>
+</p>
+<div id="set-up-2" class="section level2" number="4.1">
+<h2>
+<span class="header-section-number">4.1</span> Set up<a class="anchor" aria-label="anchor" href="#set-up-2"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/emmanuelparadis/ape">ape</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">INLA</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lamho86/phylolm">phylolm</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">base</span> <span class="op">&lt;-</span> <span class="st">"https://rehan-muh.github.io/tutorials/data/"</span></span>
+<span><span class="va">d</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"languages.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">base</span>, <span class="st">"glottolog_tree.nwk"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">elev_km</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">elevation</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span></span>
+<span><span class="va">m0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span></code></pre></div>
+<p>All three engines start from the matrix of Chapter <a href="phylogeny.html#phylogeny">3</a>. Two of them want its inverse, the <em>precision</em> matrix, so build both once, in the order of the data.</p>
+<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/ape/man/vcv.phylo.html">vcv</a></span><span class="op">(</span><span class="va">tree</span>, corr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span><span class="op">]</span></span>
+<span><span class="va">Q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/solve-methods.html">solve</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">Q</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="inla" class="section level2" number="4.2">
+<h2>
+<span class="header-section-number">4.2</span> INLA<a class="anchor" aria-label="anchor" href="#inla"><i class="fas fa-link"></i></a>
+</h2>
+<p>brms draws samples from the posterior. INLA computes an approximation to it directly <span class="citation">(<a href="references.html#ref-rue2009">Rue et al. 2009</a>)</span>, using the fact that all the models in this book are regressions with Gaussian latent effects. For that class the approximation is usually accurate and takes seconds. The price is a formula interface with its own vocabulary:</p>
+<ul>
+<li>A latent effect is written <code>f(index, model = "...")</code>, where <code>index</code> is a column of integers saying which effect each row uses.</li>
+<li>INLA thinks in precisions, one over the variance.</li>
+<li>Priors are attached to each <code><a href="https://rdrr.io/pkg/INLA/man/f.html">f()</a></code> through <code>hyper =</code>.</li>
+</ul>
+<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span><span class="op">$</span><span class="va">fam_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">family</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">phy_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span>          <span class="co"># row i of Q is language i</span></span></code></pre></div>
+<p>To compare with brms, use the same priors. There, every standard deviation had an exponential(1) prior, which puts 5% of its mass above 3. INLA’s penalised-complexity prior <code>pc.prec</code> <span class="citation">(<a href="references.html#ref-simpson2017">Simpson et al. 2017</a>)</span> is that same exponential distribution on the standard deviation, specified by exactly that statement: <code>param = c(3, 0.05)</code> reads “the probability that the standard deviation exceeds 3 is 0.05”. The normal(0, 1) prior on the slope goes in <code>control.fixed</code>.</p>
+<div class="sourceCode" id="cb87"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pc_sd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>prec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>prior <span class="op">=</span> <span class="st">"pc.prec"</span>, param <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fl">0</span>, prec <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># INLA reports precisions; these helpers turn them into what brms reports</span></span>
+<span><span class="va">sd_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span>, <span class="va">name</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/marginal.html">inla.tmarginal</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fl">1</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span>, <span class="va">fit</span><span class="op">$</span><span class="va">marginals.hyperpar</span><span class="op">[[</span><span class="va">name</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/marginal.html">inla.zmarginal</a></span><span class="op">(</span><span class="va">m</span>, silent <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">mean</span>, lower <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">quant0.025</span>, upper <span class="op">=</span> <span class="va">z</span><span class="op">$</span><span class="va">quant0.975</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">slope_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"0.025quant"</span>, <span class="st">"0.975quant"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html">unlist</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">summary.fixed</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="va">cols</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The family intercept is an <code>iid</code> effect. The phylogenetic effect is a <code>generic0</code> effect, which takes the precision matrix as <code>Cmatrix</code>.</p>
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">i_fam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">fam_id</span>, model <span class="op">=</span> <span class="st">"iid"</span>, hyper <span class="op">=</span> <span class="va">pc_sd</span><span class="op">)</span>,</span>
+<span>              family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="va">d</span>, control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">i_phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/inla.html">inla</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>                <span class="fu"><a href="https://rdrr.io/pkg/INLA/man/f.html">f</a></span><span class="op">(</span><span class="va">phy_id</span>, model <span class="op">=</span> <span class="st">"generic0"</span>, Cmatrix <span class="op">=</span> <span class="va">Q</span>, hyper <span class="op">=</span> <span class="va">pc_sd</span><span class="op">)</span>,</span>
+<span>              family <span class="op">=</span> <span class="st">"binomial"</span>, data <span class="op">=</span> <span class="va">d</span>, control.fixed <span class="op">=</span> <span class="va">fixed</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>family <span class="op">=</span> <span class="fu">slope_of</span><span class="op">(</span><span class="va">i_fam</span><span class="op">)</span>, phylogeny <span class="op">=</span> <span class="fu">slope_of</span><span class="op">(</span><span class="va">i_phy</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##           mean   sd 0.025quant 0.975quant
+## family    1.36 0.31       0.79       2.00
+## phylogeny 1.45 0.40       0.78       2.38</code></pre>
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>family    <span class="op">=</span> <span class="fu">sd_of</span><span class="op">(</span><span class="va">i_fam</span>, <span class="st">"Precision for fam_id"</span><span class="op">)</span>,</span>
+<span>      phylogeny <span class="op">=</span> <span class="fu">sd_of</span><span class="op">(</span><span class="va">i_phy</span>, <span class="st">"Precision for phy_id"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##           mean lower upper
+## family    3.76  2.36  5.64
+## phylogeny 3.00  1.75  4.58</code></pre>
+<blockquote>
+<p><strong>With your own data.</strong> <code><a href="https://rdrr.io/pkg/Matrix/man/solve-methods.html">solve()</a></code> on a dense matrix is fine up to a few thousand languages. Check the order: row <code>i</code> of <code>Q</code> must be the language whose <code>phy_id</code> is <code>i</code>. Indexing <code>A</code> by the data’s language column, as above, guarantees it.</p>
+</blockquote>
+</div>
+<div id="mgcv" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> mgcv<a class="anchor" aria-label="anchor" href="#mgcv"><i class="fas fa-link"></i></a>
+</h2>
+<p>A generalised additive model adds smooth terms to a regression <span class="citation">(<a href="references.html#ref-wood2017">Wood 2017</a>)</span>. Each smooth is a set of coefficients with a penalty, and the penalty decides what kind of dependence it describes. Penalise each coefficient’s distance from zero and you have a random intercept. Penalise the coefficients according to a tree and you have a phylogenetic effect. mgcv estimates the strength of each penalty by restricted maximum likelihood <span class="citation">(<a href="references.html#ref-wood2011">Wood 2011</a>)</span>. There are no priors and nothing to sample.</p>
+<p>mgcv identifies groups by factor levels, and for the phylogenetic term the levels must match the row names of the penalty matrix.</p>
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span><span class="op">$</span><span class="va">family_f</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">family</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">$</span><span class="va">glottocode_f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">glottocode</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">Q</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">g_fam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">family_f</span>, bs <span class="op">=</span> <span class="st">"re"</span><span class="op">)</span>,</span>
+<span>             family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">g_phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span></span>
+<span>               <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">glottocode_f</span>, bs <span class="op">=</span> <span class="st">"mrf"</span>, xt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>penalty <span class="op">=</span> <span class="va">Q</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>family    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">g_fam</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>      phylogeny <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##           Estimate Std. Error
+## family        1.16      0.309
+## phylogeny     0.97      0.358</code></pre>
+<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.vcomp.html">gam.vcomp</a></span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+## Standard deviations and 0.95 confidence intervals:
+## 
+##                 std.dev lower upper
+## s(glottocode_f)    3.85  2.31  6.44
+## 
+## Rank: 1/1
+## 
+## All smooth components:
+## [1] 3.85</code></pre>
+<p><code>bs = "re"</code> is the random-effect smooth and <code>bs = "mrf"</code> a smooth over the levels of a factor with a penalty matrix you supply. <code><a href="https://rdrr.io/pkg/mgcv/man/gam.vcomp.html">gam.vcomp()</a></code> reports the penalty as a standard deviation, the counterpart of <code>sd(Intercept)</code> in brms.</p>
+<blockquote>
+<p><strong>Watch out.</strong> The <code>mrf</code> smooth takes an argument <code>k</code> that keeps only the <code>k</code> smoothest patterns on the tree. It is tempting for speed, and for a phylogeny it is risky: the patterns it drops first are the ones that separate small families and close sisters, which is most of what a language tree contains. Leave <code>k</code> out, as above, to keep the full matrix.</p>
+</blockquote>
+</div>
+<div id="maximum-likelihood-pgls" class="section level2" number="4.4">
+<h2>
+<span class="header-section-number">4.4</span> Maximum likelihood: PGLS<a class="anchor" aria-label="anchor" href="#maximum-likelihood-pgls"><i class="fas fa-link"></i></a>
+</h2>
+<p>The oldest phylogenetic regressions are fitted by maximum likelihood and are built for a continuous outcome. So this section adds a second question to the running example: do languages at altitude have larger consonant inventories? Ejectives are extra consonants, so if Everett’s effect is real it should leave a trace here too.</p>
+<p>Phylogenetic generalised least squares (PGLS) <span class="citation">(<a href="references.html#ref-grafen1989">Grafen 1989</a>; <a href="references.html#ref-freckleton2002">Freckleton et al. 2002</a>)</span> is ordinary regression with residuals that are correlated according to the tree. <code><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm()</a></code> <span class="citation">(<a href="references.html#ref-ho2014">Ho and Ané 2014</a>)</span> fits it, matching rows to tips by row name.</p>
+<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span><span class="op">$</span><span class="va">log_cons</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">n_consonants</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">$</span><span class="va">glottocode</span></span>
+<span></span>
+<span><span class="va">ols</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">log_cons</span> <span class="op">~</span> <span class="va">elev_km</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span>
+<span><span class="va">pgls_bm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm</a></span><span class="op">(</span><span class="va">log_cons</span> <span class="op">~</span> <span class="va">elev_km</span>, data <span class="op">=</span> <span class="va">d</span>, phy <span class="op">=</span> <span class="va">tree</span>, model <span class="op">=</span> <span class="st">"BM"</span><span class="op">)</span></span>
+<span><span class="va">pgls_l</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm</a></span><span class="op">(</span><span class="va">log_cons</span> <span class="op">~</span> <span class="va">elev_km</span>, data <span class="op">=</span> <span class="va">d</span>, phy <span class="op">=</span> <span class="va">tree</span>, model <span class="op">=</span> <span class="st">"lambda"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="st">"OLS"</span>          <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">ols</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>,</span>
+<span>      <span class="st">"PGLS, BM"</span>     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">pgls_bm</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>,</span>
+<span>      <span class="st">"PGLS, lambda"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">pgls_l</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##              Estimate Std. Error t value
+## OLS             0.139       0.02    6.95
+## PGLS, BM        0.081       0.02    4.08
+## PGLS, lambda    0.081       0.02    4.08</code></pre>
+<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pgls_l</span><span class="op">$</span><span class="va">optpar</span></span></code></pre></div>
+<pre><code>## [1] 1</code></pre>
+<p><code>model = "BM"</code> takes the tree’s correlations as they stand. <code>model = "lambda"</code> estimates Pagel’s λ, which shrinks every off-diagonal correlation by the same factor: at 0 the model is ordinary least squares, at 1 it is Brownian motion. <code>optpar</code> is the estimate. Here it lands on its upper limit of 1, so the two fits coincide: consonant inventories are at least as tree-like as the matrix assumes. That will not always happen, and the model with λ is the one to report by default, because it lets the data say how much the tree matters. Either way the slope is about 40% smaller than the ordinary one and its t-value falls from 7 to 4.</p>
+<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"OLS"</span>, <span class="st">"PGLS, lambda"</span><span class="op">)</span>,</span>
+<span>                    intercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">ols</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">pgls_l</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>                    slope     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">ols</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">pgls_l</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">elev_km</span>, <span class="va">log_cons</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey75"</span>, size <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">lines</span>, linewidth <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>              <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">intercept</span>, slope <span class="op">=</span> <span class="va">slope</span>, colour <span class="op">=</span> <span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"grey35"</span>, <span class="st">"#1BAF7A"</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"elevation (km)"</span>, y <span class="op">=</span> <span class="st">"log number of consonants"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:phylogeny-engines-pgls-lines"></span>
+<span id="fig:phylogeny-engines-pgls-lines" style="display:block;"></span>
+<img src="figures/04-phylogeny-engines/pgls-lines-1.png" alt="Consonant inventory size against elevation, one point per language, with the ordinary regression line (grey) and the phylogenetic one (green). Knowing that the points come in related clusters makes the line shallower." width="710"><p class="caption">
+Figure 4.1: Consonant inventory size against elevation, one point per language, with the ordinary regression line (grey) and the phylogenetic one (green). Knowing that the points come in related clusters makes the line shallower.
+</p>
+</div>
+<blockquote>
+<p><strong>With your own data.</strong> <code><a href="https://rdrr.io/pkg/nlme/man/gls.html">nlme::gls()</a></code> fits the same models with <code>correlation = corBrownian(1, tree, form = ~glottocode)</code> or <code><a href="https://rdrr.io/pkg/ape/man/corPagel.html">corPagel()</a></code>. <code><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm()</a></code> is faster and matches rows to tips for you.</p>
+</blockquote>
+</div>
+<div id="maximum-likelihood-phylogenetic-logistic-regression" class="section level2" number="4.5">
+<h2>
+<span class="header-section-number">4.5</span> Maximum likelihood: phylogenetic logistic regression<a class="anchor" aria-label="anchor" href="#maximum-likelihood-phylogenetic-logistic-regression"><i class="fas fa-link"></i></a>
+</h2>
+<p>For a binary outcome the same package has <code><a href="https://rdrr.io/pkg/phylolm/man/phyloglm.html">phyloglm()</a></code>. Back to ejectives:</p>
+<div class="sourceCode" id="cb101"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plog</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/phylolm/man/phyloglm.html">phyloglm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span>, data <span class="op">=</span> <span class="va">d</span>, phy <span class="op">=</span> <span class="va">tree</span>,</span>
+<span>                 method <span class="op">=</span> <span class="st">"logistic_MPLE"</span>, btol <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">plog</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##             Estimate StdErr z.value p.value
+## (Intercept)   -1.293  1.322  -0.978   0.328
+## elev_km        0.263  0.174   1.512   0.131</code></pre>
+<div class="sourceCode" id="cb103"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">plog</span><span class="op">$</span><span class="va">alpha</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.406</code></pre>
+<blockquote>
+<p><strong>What this assumes.</strong> This is a different model from the one brms fitted. It is the model of <span class="citation">Ives and Garland (<a href="references.html#ref-ives2010">2010</a>)</span>, in which the binary feature itself switches on and off along the branches. <code>alpha</code> is the rate at which lineages forget their ancestral state: a small <code>alpha</code> means strong phylogenetic signal. Its slope is not conditional on a lineage effect, so compare it with the naive slope and with the averaged slope of Chapter <a href="phylogeny.html#phylogeny">3</a>, not with the brms slope as printed.</p>
+</blockquote>
+<p>It is the most sceptical estimate in this book: smaller than the naive slope, with an interval that includes zero. The latent-effect models let each lineage have its own baseline and find an effect of elevation around it. This one asks whether elevation predicts the feature once the feature’s own inheritance is modelled, and finds the evidence thinner. Both are defensible readings of “controlling for phylogeny”, so say in your paper which one you mean.</p>
+</div>
+<div id="every-engine-one-figure" class="section level2" number="4.6">
+<h2>
+<span class="header-section-number">4.6</span> Every engine, one figure<a class="anchor" aria-label="anchor" href="#every-engine-one-figure"><i class="fas fa-link"></i></a>
+</h2>
+<p>Bring back the brms fit of Chapter <a href="phylogeny.html#phylogeny">3</a> and put the latent-effect models side by side. If you ran that chapter, the brms call loads its saved fit; if not, it fits now.</p>
+<div class="sourceCode" id="cb105"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms">brms</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>mc.cores <span class="op">=</span> <span class="fl">4</span>, brms.backend <span class="op">=</span> <span class="st">"cmdstanr"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"fits"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">b_phy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">ejectives</span> <span class="op">~</span> <span class="va">elev_km</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/gr.html">gr</a></span><span class="op">(</span><span class="va">glottocode</span>, cov <span class="op">=</span> <span class="va">A</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             data <span class="op">=</span> <span class="va">d</span>, data2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>A <span class="op">=</span> <span class="va">A</span><span class="op">)</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">bernoulli</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>             prior <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu">normal</span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">b</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                     <span class="fu"><a href="https://paulbuerkner.com/brms/reference/set_prior.html">prior</a></span><span class="op">(</span><span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html">exponential</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="va">sd</span><span class="op">)</span>,</span>
+<span>             seed <span class="op">=</span> <span class="fl">1</span>, file <span class="op">=</span> <span class="st">"fits/m_phy"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="st">"brms"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html">fixef</a></span><span class="op">(</span><span class="va">b_phy</span><span class="op">)</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>      <span class="st">"INLA"</span> <span class="op">=</span> <span class="fu">slope_of</span><span class="op">(</span><span class="va">i_phy</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>      <span class="st">"mgcv"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span><span class="op">$</span><span class="va">p.table</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##      Estimate Est.Error
+## brms     1.49      0.42
+## INLA     1.45      0.40
+## mgcv     0.97      0.36</code></pre>
+<p>The regression lines are averaged over the sample as in Chapter <a href="phylogeny.html#phylogeny">3</a>: every language keeps its own lineage effect and all are moved to the same elevation.</p>
+<div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4.5</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
+<span><span class="va">averaged</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">eta</span>, <span class="va">b</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">at_sea</span> <span class="op">&lt;-</span> <span class="va">eta</span> <span class="op">-</span> <span class="va">b</span> <span class="op">*</span> <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span>           <span class="co"># every language moved to 0 km</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="kw">function</span><span class="op">(</span><span class="va">xi</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">at_sea</span> <span class="op">+</span> <span class="va">b</span> <span class="op">*</span> <span class="va">xi</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">draws</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_df.html">as_draws_df</a></span><span class="op">(</span><span class="va">b_phy</span><span class="op">)</span></span>
+<span><span class="va">eta</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://mc-stan.org/rstantools/reference/posterior_linpred.html">posterior_linpred</a></span><span class="op">(</span><span class="va">b_phy</span><span class="op">)</span></span>
+<span><span class="va">p</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">x</span>, <span class="kw">function</span><span class="op">(</span><span class="va">xi</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">draws</span><span class="op">$</span><span class="va">b_elev_km</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">rowMeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">eta</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/outer.html">outer</a></span><span class="op">(</span><span class="va">b</span>, <span class="va">d</span><span class="op">$</span><span class="va">elev_km</span><span class="op">)</span> <span class="op">+</span> <span class="va">b</span> <span class="op">*</span> <span class="va">xi</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">band</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, lo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.025</span><span class="op">)</span>,</span>
+<span>                   hi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">2</span>, <span class="va">quantile</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"brms"</span>, p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html">colMeans</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"INLA"</span>,</span>
+<span>             p <span class="op">=</span> <span class="fu">averaged</span><span class="op">(</span><span class="va">i_phy</span><span class="op">$</span><span class="va">summary.linear.predictor</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>                          <span class="va">i_phy</span><span class="op">$</span><span class="va">summary.fixed</span><span class="op">[</span><span class="st">"elev_km"</span>, <span class="st">"mean"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span>, engine <span class="op">=</span> <span class="st">"mgcv"</span>,</span>
+<span>             p <span class="op">=</span> <span class="fu">averaged</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">g_phy</span><span class="op">)</span><span class="op">[[</span><span class="st">"elev_km"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>elev_km <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">naive</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">m0</span>, newdata <span class="op">=</span> <span class="va">naive</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">lines</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">elev_km</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html">geom_ribbon</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">band</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">lo</span>, ymax <span class="op">=</span> <span class="va">hi</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span>,</span>
+<span>              fill <span class="op">=</span> <span class="st">"#1BAF7A"</span>, alpha <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="va">engine</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"#1BAF7A"</span>, linewidth <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">naive</span>, linetype <span class="op">=</span> <span class="st">"22"</span>, colour <span class="op">=</span> <span class="st">"grey35"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_linetype_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"solid"</span>, <span class="st">"42"</span>, <span class="st">"13"</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"elevation (km)"</span>, y <span class="op">=</span> <span class="st">"probability of ejectives"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:phylogeny-engines-lines"></span>
+<span id="fig:phylogeny-engines-lines" style="display:block;"></span>
+<img src="figures/04-phylogeny-engines/lines-1.png" alt="The phylogenetic regression line from three engines, averaged over the sample: brms with its 95% band, INLA and mgcv as lines. The dashed line is the naive regression. Three different computations of one model give nearly one line; mgcv, which has no prior on the lineage variance, sits slightly apart." width="710"><p class="caption">
+Figure 4.2: The phylogenetic regression line from three engines, averaged over the sample: brms with its 95% band, INLA and mgcv as lines. The dashed line is the naive regression. Three different computations of one model give nearly one line; mgcv, which has no prior on the lineage variance, sits slightly apart.
+</p>
+</div>
+</div>
+<div id="what-to-carry-forward-3" class="section level2" number="4.7">
+<h2>
+<span class="header-section-number">4.7</span> What to carry forward<a class="anchor" aria-label="anchor" href="#what-to-carry-forward-3"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>The phylogenetic random effect is <code>(1 | gr(glottocode, cov = A))</code> in brms, <code>f(id, model = "generic0", Cmatrix = solve(A))</code> in INLA and <code>s(glottocode, bs = "mrf", xt = list(penalty = solve(A)))</code> in mgcv.</li>
+<li>INLA and mgcv return in seconds what Stan returns in minutes. Use them to explore, and keep a brms fit of the model you report as a reference.</li>
+<li>For a continuous outcome, <code>phylolm(..., model = "lambda")</code> is the quick classical answer.</li>
+<li>
+<code><a href="https://rdrr.io/pkg/phylolm/man/phyloglm.html">phyloglm()</a></code> answers a differently posed question and here gives a weaker result. Report which notion of control you used.</li>
+</ul>
+<p>The tree is now in the model. The next three chapters do the same for the map.</p>
+</div>
+<div id="further-reading-4" class="section level2" number="4.8">
+<h2>
+<span class="header-section-number">4.8</span> Further reading<a class="anchor" aria-label="anchor" href="#further-reading-4"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>How earlier studies implemented genealogical control.</strong> There have been three generations. The first used the family or genus as a grouping factor: <span class="citation">Jaeger et al. (<a href="references.html#ref-jaeger2011">2011</a>)</span> argue for random intercepts by family, and that became the default in quantitative typology. The second used trees of single families with models of feature change along the branches, as in <span class="citation">Dunn et al. (<a href="references.html#ref-dunn2011">2011</a>)</span>, following <span class="citation">Pagel (<a href="references.html#ref-pagel1994">1994</a>)</span>. The third puts a tree-derived covariance matrix into a regression over many families at once: <span class="citation">Guzmán Naranjo and Becker (<a href="references.html#ref-guzman2022">2022</a>)</span> do it in brms with Glottolog trees, essentially the model of Chapter <a href="phylogeny.html#phylogeny">3</a>, and <span class="citation"><span class="nocase">Skirgård et al.</span> (<a href="references.html#ref-skirgard2023">2023</a>)</span> do it in INLA with a global tree, essentially the <code>generic0</code> model of this chapter, for every feature in Grambank.</p>
+<ul>
+<li>
+<span class="citation">Villemereuil and Nakagawa (<a href="references.html#ref-devillemereuil2014">2014</a>)</span> is the clearest worked introduction to the phylogenetic mixed model, including non-Gaussian outcomes; <span class="citation">Hadfield and Nakagawa (<a href="references.html#ref-hadfield2010">2010</a>)</span> give the theory.</li>
+<li>
+<span class="citation">Symonds and Blomberg (<a href="references.html#ref-symonds2014">2014</a>)</span> is a practical primer on PGLS, and <span class="citation">Revell (<a href="references.html#ref-revell2010">2010</a>)</span> shows why λ should be estimated together with the regression, as <code><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm()</a></code> does.</li>
+<li>
+<span class="citation">Ives and Garland (<a href="references.html#ref-ives2010">2010</a>)</span> derive the phylogenetic logistic regression. For the reasons a significant result from any such test still needs care, see <span class="citation">Maddison and FitzJohn (<a href="references.html#ref-maddison2015">2015</a>)</span> and <span class="citation">Uyeda et al. (<a href="references.html#ref-uyeda2018">2018</a>)</span>.</li>
+<li>For models with a pull towards an optimum in place of free drift, see <span class="citation">Hansen (<a href="references.html#ref-hansen1997">1997</a>)</span>; <code><a href="https://rdrr.io/pkg/phylolm/man/phylolm.html">phylolm()</a></code> fits them with <code>model = "OUfixedRoot"</code>.</li>
+<li>
+<span class="citation">Gómez-Rubio (<a href="references.html#ref-gomezrubio2020">2020</a>)</span> introduces INLA in general, and <span class="citation">Ives (<a href="references.html#ref-ives2019">2019</a>)</span> defines R-squared measures for all of these models.</li>
+</ul>
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="phylogeny.html"><span class="header-section-number">3</span> Phylogeny as a covariance matrix</a></div>
+<div class="next"><a href="maps.html"><span class="header-section-number">5</span> Maps: coordinates, distances and neighbours</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#phylogeny-engines"><span class="header-section-number">4</span> Phylogeny in INLA, mgcv and by maximum likelihood</a></li>
+<li><a class="nav-link" href="#set-up-2"><span class="header-section-number">4.1</span> Set up</a></li>
+<li><a class="nav-link" href="#inla"><span class="header-section-number">4.2</span> INLA</a></li>
+<li><a class="nav-link" href="#mgcv"><span class="header-section-number">4.3</span> mgcv</a></li>
+<li><a class="nav-link" href="#maximum-likelihood-pgls"><span class="header-section-number">4.4</span> Maximum likelihood: PGLS</a></li>
+<li><a class="nav-link" href="#maximum-likelihood-phylogenetic-logistic-regression"><span class="header-section-number">4.5</span> Maximum likelihood: phylogenetic logistic regression</a></li>
+<li><a class="nav-link" href="#every-engine-one-figure"><span class="header-section-number">4.6</span> Every engine, one figure</a></li>
+<li><a class="nav-link" href="#what-to-carry-forward-3"><span class="header-section-number">4.7</span> What to carry forward</a></li>
+<li><a class="nav-link" href="#further-reading-4"><span class="header-section-number">4.8</span> Further reading</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Relatives and Neighbours</strong>: Modelling phylogenetic and spatial autocorrelation in cross-linguistic data, with R packages only" was written by Muhammad Rehan. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

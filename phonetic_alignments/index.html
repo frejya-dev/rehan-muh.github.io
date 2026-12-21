@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content='Spectrograms with the stored phone and word boundaries of the hand-segmented corpora in the cross-linguistic V(C)V dataset.'>
+<title>Boundary Check Panels</title>
+<style>body{margin:0}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f7f6f2;--ink:#1d1b16;--mute:#6a655a;--line:#dcd8cf;--panel:#ffffff;--gold:#a8791a;--vowel:#f1dfb8;--blue:#3b6ea5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16151a;--ink:#ece8df;--mute:#a19b8f;--line:#33313a;--panel:#201f25;--gold:#d5a63f;--vowel:#4a3d1d;--blue:#7fa6d8}}
+:root[data-theme="dark"]{--bg:#16151a;--ink:#ece8df;--mute:#a19b8f;--line:#33313a;--panel:#201f25;--gold:#d5a63f;--vowel:#4a3d1d;--blue:#7fa6d8}
+body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.45;padding-block:28px 60px;padding-inline:clamp(16px,4vw,48px)}
+h1{font-family:"Fraunces","Georgia",serif;font-weight:600;font-size:clamp(26px,3.5vw,38px);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px;color:var(--mute);margin:0 0 26px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.sw.v{background:var(--vowel);border:1px solid var(--gold)}.sw.c{background:transparent;border-left:2px solid var(--ink);width:2px;height:14px;border-radius:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+nav a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+section.lang{margin:0 0 40px}
+section.lang h2{font-family:"Fraunces","Georgia",serif;font-weight:600;font-size:22px;margin:0 0 2px}
+section.lang .meta{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 10px 8px;margin:0 0 14px;overflow-x:auto}
+.panel img{display:block;width:100%;min-width:640px;max-width:1360px;height:auto}
+.panel .cap{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mute);padding:6px 4px 0;font-variant-numeric:tabular-nums}
+.panel .cap b{color:var(--ink);font-weight:600}
+.note{font-size:13.5px;color:var(--mute);max-width:80ch;margin:30px 0 0;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:600px){.panel img{min-width:560px}}
+</style>
+<h1>Stored boundaries on the spectrogram</h1>
+<p class='lead'>25 windows from the eleven hand-segmented corpora, one to two files per corpus, the 2.5 s with the most vowels in each file. Every line is a boundary exactly as stored in the dataset; the formant dots are re-measured with the dataset's Praat settings, so they show what the frames tables hold.</p>
+<div class='legend'><span><i class='sw v'></i> vowel (gold lines, tinted tier)</span><span><i class='sw c'></i> consonant / pause boundary</span><span><i class='dot' style='background:#d62728'></i> F1</span><span><i class='dot' style='background:#1f77b4'></i> F2</span><span><i class='dot' style='background:#2ca02c'></i> F3</span><span>word tier above the spectrogram</span></div>
+<nav><a href='#English'>English</a><a href='#Arabic'>Arabic</a><a href='#Basque'>Basque</a><a href='#Central_Khmer'>Central Khmer</a><a href='#Dutch'>Dutch</a><a href='#Finnish'>Finnish</a><a href='#German'>German</a><a href='#Gujarati'>Gujarati</a><a href='#Hausa'>Hausa</a><a href='#Hungarian'>Hungarian</a><a href='#Korean'>Korean</a><a href='#Lakota'>Lakota</a><a href='#Modern_Greek'>Modern Greek</a><a href='#Persian'>Persian</a><a href='#Swedish'>Swedish</a><a href='#Thai'>Thai</a></nav>
+<section class='lang' id='English'><h2>English</h2><p class='meta'>Buckeye · L2-ARCTIC · TIMIT · 6 windows</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_buckeye_s0301a.png' alt='English s0301a spectrogram with boundaries'><figcaption class='cap'><b>Buckeye</b><span>s0301a</span><span>s03</span><span>aligner output, hand-corrected</span><span>1461 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_buckeye_s0403a.png' alt='English s0403a spectrogram with boundaries'><figcaption class='cap'><b>Buckeye</b><span>s0403a</span><span>s04</span><span>aligner output, hand-corrected</span><span>2688 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_l2arctic_EBVS_arctic_a0032.png' alt='English EBVS_arctic_a0032 spectrogram with boundaries'><figcaption class='cap'><b>L2-ARCTIC</b><span>EBVS_arctic_a0032</span><span>EBVS</span><span>aligner output, hand-corrected</span><span>31 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_l2arctic_LXC_arctic_a0117.png' alt='English LXC_arctic_a0117 spectrogram with boundaries'><figcaption class='cap'><b>L2-ARCTIC</b><span>LXC_arctic_a0117</span><span>LXC</span><span>aligner output, hand-corrected</span><span>25 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_timit_MDRB0_SX184.png' alt='English MDRB0_SX184 spectrogram with boundaries'><figcaption class='cap'><b>TIMIT</b><span>MDRB0_SX184</span><span>MDRB0</span><span>segmented by hand</span><span>9 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eng_timit_MGWT0_SX9.png' alt='English MGWT0_SX9 spectrogram with boundaries'><figcaption class='cap'><b>TIMIT</b><span>MGWT0_SX9</span><span>MGWT0</span><span>segmented by hand</span><span>20 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Arabic'><h2>Arabic</h2><p class='meta'>Arabic Speech Corpus · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/arb_arabic_speech_corpus_main-ARA_NORM_1179.png' alt='Arabic main-ARA_NORM_1179 spectrogram with boundaries'><figcaption class='cap'><b>Arabic Speech Corpus</b><span>main-ARA_NORM_1179</span><span>halabi_speaker</span><span>aligner output, hand-corrected</span><span>30 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Basque'><h2>Basque</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/eus_voxangeles_eus-001-014.png' alt='Basque eus-001-014 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>eus-001-014</span><span>eus-001</span><span>aligner output, audited</span><span>9 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Central_Khmer'><h2>Central Khmer</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/khm_voxangeles_khm-000-045.png' alt='Central Khmer khm-000-045 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>khm-000-045</span><span>khm-000</span><span>aligner output, audited</span><span>5 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Dutch'><h2>Dutch</h2><p class='meta'>IFA · 2 windows</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/nld_ifa_F20N1FT7F.png' alt='Dutch F20N1FT7F spectrogram with boundaries'><figcaption class='cap'><b>IFA</b><span>F20N1FT7F</span><span>F20N</span><span>segmented by hand</span><span>37 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/nld_ifa_F28G1FPA1VCVE.png' alt='Dutch F28G1FPA1VCVE spectrogram with boundaries'><figcaption class='cap'><b>IFA</b><span>F28G1FPA1VCVE</span><span>F28G</span><span>segmented by hand</span><span>21 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Finnish'><h2>Finnish</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/fin_voxangeles_fin-002-124.png' alt='Finnish fin-002-124 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>fin-002-124</span><span>fin-002</span><span>aligner output, audited</span><span>12 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='German'><h2>German</h2><p class='meta'>PaVoQue · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/deu_pavoque_neutral-a0880.png' alt='German neutral-a0880 spectrogram with boundaries'><figcaption class='cap'><b>PaVoQue</b><span>neutral-a0880</span><span>roettig</span><span>aligner output, hand-corrected</span><span>57 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Gujarati'><h2>Gujarati</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/guj_voxangeles_guj-000-013.png' alt='Gujarati guj-000-013 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>guj-000-013</span><span>guj-000</span><span>aligner output, audited</span><span>7 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Hausa'><h2>Hausa</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/hau_voxangeles_hau-010-009.png' alt='Hausa hau-010-009 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>hau-010-009</span><span>hau-010</span><span>aligner output, audited</span><span>5 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Hungarian'><h2>Hungarian</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/hun_voxangeles_hun-001-042.png' alt='Hungarian hun-001-042 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>hun-001-042</span><span>hun-001</span><span>aligner output, audited</span><span>6 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Korean'><h2>Korean</h2><p class='meta'>Seoul Corpus · 2 windows</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/kor_seoul_s32m43m3.png' alt='Korean s32m43m3 spectrogram with boundaries'><figcaption class='cap'><b>Seoul Corpus</b><span>s32m43m3</span><span>s32</span><span>aligner output, hand-corrected</span><span>5792 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/kor_seoul_s35m43f2.png' alt='Korean s35m43f2 spectrogram with boundaries'><figcaption class='cap'><b>Seoul Corpus</b><span>s35m43f2</span><span>s35</span><span>aligner output, hand-corrected</span><span>4386 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Lakota'><h2>Lakota</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/lkt_voxangeles_lkt-000-039.png' alt='Lakota lkt-000-039 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>lkt-000-039</span><span>lkt-000</span><span>aligner output, audited</span><span>9 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Modern_Greek'><h2>Modern Greek</h2><p class='meta'>VoxAngeles · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/ell_voxangeles_ell-005-045.png' alt='Modern Greek ell-005-045 spectrogram with boundaries'><figcaption class='cap'><b>VoxAngeles</b><span>ell-005-045</span><span>ell-005</span><span>aligner output, audited</span><span>9 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Persian'><h2>Persian</h2><p class='meta'>Persian Speech Corpus · 1 window</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/pes_persian_speech_corpus_360-A.png' alt='Persian 360-A spectrogram with boundaries'><figcaption class='cap'><b>Persian Speech Corpus</b><span>360-A</span><span>halabi_speaker</span><span>aligner output, hand-corrected</span><span>120 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Swedish'><h2>Swedish</h2><p class='meta'>Waxholm · 2 windows</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/swe_waxholm_fp2007.8.06.png' alt='Swedish fp2007.8.06 spectrogram with boundaries'><figcaption class='cap'><b>Waxholm</b><span>fp2007.8.06</span><span>fp2007</span><span>aligner output, hand-corrected</span><span>17 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/swe_waxholm_fp2041.14.04.png' alt='Swedish fp2041.14.04 spectrogram with boundaries'><figcaption class='cap'><b>Waxholm</b><span>fp2041.14.04</span><span>fp2041</span><span>aligner output, hand-corrected</span><span>44 stored phones in file</span></figcaption></figure>
+</section>
+<section class='lang' id='Thai'><h2>Thai</h2><p class='meta'>CCOST · 2 windows</p>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/tha_ccost_ccost_S34_INT_4.png' alt='Thai ccost_S34_INT_4 spectrogram with boundaries'><figcaption class='cap'><b>CCOST</b><span>ccost_S34_INT_4</span><span>S34</span><span>aligner output, hand-corrected</span><span>834 stored phones in file</span></figcaption></figure>
+<figure class='panel' style='margin:0 0 14px'><img loading='lazy' src='img/tha_ccost_ccost_S7_ST_123.png' alt='Thai ccost_S7_ST_123 spectrogram with boundaries'><figcaption class='cap'><b>CCOST</b><span>ccost_S7_ST_123</span><span>S7</span><span>aligner output, hand-corrected</span><span>611 stored phones in file</span></figcaption></figure>
+</section>
+<p class='note'>Gaps in the phone tier are phones that belong to no V(C)V sequence (vowel hiatus, utterance edges, sequences broken by a pause): the dataset only stores segments that take part in a sequence, so nothing is drawn there. Boundaries are the corpora's own; nothing has been re-aligned.</p>
+</body>
+</html>
