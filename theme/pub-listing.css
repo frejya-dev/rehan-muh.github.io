@@ -331,14 +331,6 @@ hr.pub-divider {
   transition: color 0.15s ease;
 }
 
-:is(#listing-publications, #listing-presentations) .pub-btn:hover,
-:is(#listing-publications, #listing-presentations) .pub-btn:focus-visible {
-  background: transparent;
-  color: var(--archive-blue-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 :is(#listing-publications, #listing-presentations) .pub-btn i {
   font-size: 0.8rem;
   margin-right: 0.2rem;
@@ -541,6 +533,246 @@ hr.pub-divider {
   .mobile-category-select:focus-visible {
     outline: 2px solid #233E59;
     outline-offset: 3px;
+  }
+
+}
+
+/* ============================================================
+   12. Academic archive identity
+   ============================================================ */
+
+body:has(:is(#listing-publications, #listing-presentations)) {
+  --archive-graphite: #202428;
+  --archive-ink: #233E59;
+  --archive-muted: #626B72;
+  --archive-rule: #DADDDC;
+}
+
+
+/* Page heading */
+
+body:has(:is(#listing-publications, #listing-presentations)) h1.title {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 1;
+  color: var(--archive-graphite);
+  margin: 0;
+}
+
+
+/* Editorial kickers */
+
+body:has(:is(#listing-publications, #listing-presentations)) h1.title::before {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--archive-muted);
+  margin-bottom: 0.75rem;
+}
+
+body:has(#listing-publications) h1.title::before {
+  content: "SCHOLARLY WORK";
+}
+
+body:has(#listing-presentations) h1.title::before {
+  content: "CONFERENCES & TALKS";
+}
+
+
+/* Heading separation */
+
+body:has(:is(#listing-publications, #listing-presentations)) #title-block-header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--archive-ink);
+}
+
+
+/* ============================================================
+   13. Citation refinements
+   ============================================================ */
+
+:is(#listing-publications, #listing-presentations) .pub-year {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--archive-blue);
+}
+
+:is(#listing-publications, #listing-presentations) .pub-title-line {
+  font-size: 1.15rem;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.4rem;
+}
+
+#listing-presentations .pub-title-line {
+  font-size: 1.05rem;
+}
+
+:is(#listing-publications, #listing-presentations) .pub-author-line {
+  font-size: 0.95rem;
+}
+
+:is(#listing-publications, #listing-presentations) .pub-journal-line {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+:is(#listing-publications, #listing-presentations) .pub-item {
+  padding: 1.4rem 0;
+  border-bottom-color: var(--archive-rule);
+}
+
+#listing-presentations .pub-item {
+  padding: 1.1rem 0;
+}
+
+
+/* ============================================================
+   14. Academic resource buttons
+   ============================================================ */
+
+:is(#listing-publications, #listing-presentations) .pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1px solid var(--archive-blue);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.3rem 0.65rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--archive-blue);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+
+/* Visited state */
+
+:is(#listing-publications, #listing-presentations) .pub-btn:visited {
+  color: var(--archive-blue);
+}
+
+
+/* Hover state */
+
+:is(#listing-publications, #listing-presentations) .pub-btn:hover {
+  background-color: #E5E9EC;
+  border-color: var(--archive-blue);
+  color: var(--archive-blue);
+  text-decoration: none;
+}
+
+
+/* Keyboard focus */
+
+:is(#listing-publications, #listing-presentations) .pub-btn:focus-visible {
+  background-color: #E5E9EC;
+  color: var(--archive-blue);
+  outline: 2px solid var(--archive-blue);
+  outline-offset: 3px;
+}
+
+
+/* Pressed state */
+
+:is(#listing-publications, #listing-presentations) .pub-btn:active {
+  background-color: #D5DDE3;
+  border-color: var(--archive-blue);
+  color: var(--archive-blue);
+}
+
+
+/* Resource link spacing */
+
+:is(#listing-publications, #listing-presentations) .pub-links {
+  margin-top: 0.75rem;
+  gap: 0.5rem;
+}
+
+
+/* ============================================================
+   15. Research category typography
+   ============================================================ */
+
+body:has(:is(#listing-publications, #listing-presentations))
+#quarto-margin-sidebar .quarto-listing-category-title {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--archive-muted);
+  border-bottom-color: var(--archive-rule);
+}
+
+.mobile-category-filter label {
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+
+/* ============================================================
+   16. Responsive archive identity
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+
+  body:has(:is(#listing-publications, #listing-presentations)) h1.title {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  body:has(:is(#listing-publications, #listing-presentations)) #title-block-header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  :is(#listing-publications, #listing-presentations) .pub-item {
+    padding: 1.15rem 0;
+  }
+
+  :is(#listing-publications, #listing-presentations) .pub-year {
+    font-size: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  :is(#listing-publications, #listing-presentations) .pub-title-line {
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  :is(#listing-publications, #listing-presentations) .pub-btn {
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .mobile-category-filter {
+    margin: 1rem 0 1.25rem;
+  }
+
+}
+
+@media (max-width: 359.98px) {
+
+  body:has(:is(#listing-publications, #listing-presentations)) h1.title {
+    font-size: clamp(2rem, 10.5vw, 2.5rem);
   }
 
 }
