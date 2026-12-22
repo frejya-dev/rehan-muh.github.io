@@ -7,6 +7,7 @@ subtitle: |
 image: assets/img/prof_pic.jpg
 toc: false
 page-layout: full
+include-after-body: theme/about-acoustic.html
 about:
   id: hero-heading
   template: trestles
