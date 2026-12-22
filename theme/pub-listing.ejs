@@ -74,12 +74,7 @@
   <span class="listing-date d-none"><%= isoDate %></span>
 
   <%/* Category filtering */%>
-  <div class="listing-categories d-none">
-    <% catsArr.forEach(function(cat) { %>
-    <span class="listing-category"
-          onclick="window.quartoListingCategory('<%= utils.b64encode(cat) %>'); return false;"><%- cat %></span>
-    <% }); %>
-  </div>
+  <div class="listing-categories d-none"><% catsArr.forEach(function(cat) { %><span class="listing-category" onclick="window.quartoListingCategory('<%= utils.b64encode(cat) %>'); return false;"><%- cat %></span><% }); %></div>
 
   <%/* LINE 1: Citation and editorial hierarchy */%>
   <p class="pub-citation"><% if (item.year) { %><span class="pub-year"><%= item.year %></span><% } %><span class="pub-title-line"><% if (item.path && item.path !== "") { %><a href="<%= item.path %>" class="pub-title"><%- item.title %></a><% } else { %><span class="pub-title"><%- item.title %></span><% } %></span><span class="pub-author-line"><%- item.authors %></span><% if (item.journal || volRef) { %><span class="pub-journal-line"><% if (item.journal) { %><em class="pub-journal"><%- item.journal %></em><% } %><% if (volRef) { %> <%- volRef %><% } %></span><% } %><% if (hasDoi) { %><span class="pub-doi-line">DOI: <a href="https://doi.org/<%= item.doi %>" target="_blank" rel="noopener" class="pub-doi"><%= item.doi %></a></span><% } %></p>
