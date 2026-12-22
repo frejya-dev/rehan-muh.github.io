@@ -31,12 +31,12 @@ div.quarto-about-trestles .about-entity #title-block-header {
 }
 
 div.quarto-about-trestles .about-entity h1.title {
-  font-size: clamp(3.5rem, 5vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 1.02;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 1;
   color: var(--about-graphite);
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   text-align: left;
   overflow-wrap: normal;
 }
@@ -80,14 +80,14 @@ div.quarto-about-trestles .about-entity .subtitle {
 /* 03. Portrait and profile links */
 
 div.quarto-about-trestles .about-entity .about-image {
-  width: clamp(10rem, 18vw, 16rem) !important;
+  width: clamp(10rem, 21vw, 19rem) !important;
   max-width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 0 !important;
   border: 1px solid var(--about-rule);
   box-shadow: none;
-  filter: none;
+  filter: saturate(0.78) sepia(0.12) contrast(0.94) brightness(1.04);
   margin: 0 0 1.25rem;
 }
 
@@ -246,46 +246,141 @@ div.quarto-about-trestles .research-description p {
 @media (min-width: 992px) {
 
   div.quarto-about-trestles {
-    max-width: 1200px;
+    max-width: 1280px;
     align-items: flex-start;
   }
 
   div.quarto-about-trestles .about-entity {
-    flex: 0 0 34%;
+    flex: 0 0 42%;
     min-width: 0;
-    padding-right: 2.5rem;
+    padding-right: 2rem;
+  }
+
+  div.quarto-about-trestles .about-entity h1.title {
+    font-size: clamp(3.5rem, 5.5vw, 5.5rem);
   }
 
   div.quarto-about-trestles .about-contents {
     flex: 1 1 0;
     min-width: 0;
-    padding-left: 2.5rem;
+    padding-left: 3rem;
     border-left: 0;
   }
 
-}
+  div.quarto-about-trestles .about-entity .about-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+  }
 
+  div.quarto-about-trestles .about-entity .about-link {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0.35rem 0;
+  }
+
+}
 
 /* Tablet and mobile */
 
 @media (max-width: 991.98px) {
 
   div.quarto-about-trestles .about-entity {
+    display: grid !important;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    column-gap: 1.25rem;
+    row-gap: 0;
+    align-items: start;
+    justify-items: stretch;
+    justify-content: stretch;
+    align-self: stretch;
+    box-sizing: border-box;
     width: 100%;
     max-width: none;
-    padding: 0 0 1.5rem;
-    margin-bottom: 1.75rem;
+    min-width: 0;
+    padding: 0 0 1.25rem;
+    margin: 0 0 1.5rem;
     border-bottom: 1px solid var(--about-rule);
   }
 
+  div.quarto-about-trestles .about-entity #title-block-header,
+  div.quarto-about-trestles .about-entity .quarto-title,
+  div.quarto-about-trestles .about-entity .subtitle {
+    display: contents;
+  }
+
+  div.quarto-about-trestles .about-entity .quarto-title-meta {
+    display: none !important;
+    grid-column: 1 / -1;
+  }
+
+  div.quarto-about-trestles .about-entity .subtitle br {
+    display: none;
+  }
+
   div.quarto-about-trestles .about-entity h1.title {
-    font-size: clamp(2.8rem, 9vw, 4rem);
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .quarto-about-trestles .profile-ipa {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0 0 1.5rem;
   }
 
   div.quarto-about-trestles .about-entity .about-image {
-    width: 9rem !important;
-    margin-left: 0;
-    margin-right: auto;
+    grid-column: 1;
+    grid-row: 3 / 5;
+    width: 100% !important;
+    max-width: 14rem;
+    margin: 0;
+  }
+
+  .quarto-about-trestles .profile-institution {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    margin: 0 0 0.5rem;
+    align-self: end;
+    text-align: left;
+    width: auto;
+    min-width: 0;
+  }
+
+  .quarto-about-trestles .profile-affiliation {
+    grid-column: 2;
+    grid-row: 4;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+
+    div.quarto-about-trestles .about-entity .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    grid-row: 5;
+    width: 100%;
+    max-width: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    border-top: 0;
+    gap: 0.1rem 1rem;
+  }
+
+    div.quarto-about-trestles .about-entity .about-link {
+    margin: 0;
+    padding: 0.3rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
   }
 
   div.quarto-about-trestles .about-contents {
@@ -300,106 +395,10 @@ div.quarto-about-trestles .research-description p {
   }
 
   .quarto-about-trestles .about-contents section.level2 > h2 {
-    font-size: 1.5rem;
-  }
-
-}
-
-
-/* Compact mobile and tablet academic identity */
-
-@media (max-width: 991.98px) {
-
-  div.quarto-about-trestles .about-entity {
-    display: grid !important;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    column-gap: 1.25rem;
-    row-gap: 0;
-    align-items: start;
-    justify-items: stretch;
-    justify-content: stretch;
-    align-self: stretch;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    padding: 0 0 1rem;
-    margin: 0 0 1.25rem;
-  }
-
-  div.quarto-about-trestles .about-entity #title-block-header,
-  div.quarto-about-trestles .about-entity .quarto-title,
-  div.quarto-about-trestles .about-entity .subtitle {
-    display: contents;
-  }
-
-  div.quarto-about-trestles .about-entity .quarto-title-meta,
-  div.quarto-about-trestles .about-entity .subtitle br {
-    display: none;
-  }
-
-  div.quarto-about-trestles .about-entity h1.title {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    margin-bottom: 0.75rem;
-  }
-
-  .quarto-about-trestles .profile-ipa {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin: 0 0 1.5rem;
-  }
-
-  div.quarto-about-trestles .about-entity .about-image {
-    grid-column: 1;
-    grid-row: 3 / 5;
-    width: 100% !important;
-    margin: 0;
-  }
-
-  .quarto-about-trestles .profile-institution {
-    grid-column: 2;
-    grid-row: 3;
-    font-size: 0.7rem;
-    line-height: 1.5;
-    margin: 0 0 0.4rem;
-    align-self: end;
-    text-align: left;
-    width: auto;
-    min-width: 0;
-  }
-
-  .quarto-about-trestles .profile-affiliation {
-    grid-column: 2;
-    grid-row: 4;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    width: auto;
-    min-width: 0;
-    margin: 0;
-  }
-
-  div.quarto-about-trestles .about-entity .about-links {
-    display: flex;
-    flex-wrap: wrap;
-    grid-column: 1 / -1;
-    grid-row: 5;
-    width: 100%;
-    max-width: none;
-    margin: 1rem 0 0;
-    padding: 0.65rem 0 0;
-    gap: 0.15rem 0.85rem;
-  }
-
-  div.quarto-about-trestles .about-entity .about-link {
-    margin: 0;
-    padding: 0.3rem 0;
-  }
-
-  .quarto-about-trestles .about-contents section.level2 > h2 {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
+    font-size: 1.5rem;
   }
 
   .quarto-about-trestles .about-contents section.level2 > h2::before {
@@ -409,12 +408,13 @@ div.quarto-about-trestles .research-description p {
 
 }
 
+
 /* Small mobile screens */
 
 @media (max-width: 359.98px) {
 
   div.quarto-about-trestles .about-entity {
-    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
     column-gap: 0.85rem;
   }
 
@@ -429,11 +429,66 @@ div.quarto-about-trestles .research-description p {
 
   .quarto-about-trestles .profile-affiliation {
     font-size: 0.85rem;
-    max-width: none;
   }
 
   div.quarto-about-trestles .about-entity .about-links {
     gap: 0.15rem 0.65rem;
+  }
+
+}
+
+/* 08. Acoustic signature */
+
+div.quarto-about-trestles .acoustic-signature {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+}
+
+div.quarto-about-trestles .acoustic-signature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+div.quarto-about-trestles .acoustic-signature figcaption {
+  margin: 0.5rem 0 0;
+  padding: 0;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--about-muted);
+}
+
+/* 09. Acoustic signature: mobile and tablet */
+
+@media (max-width: 991.98px) {
+
+  div.quarto-about-trestles .acoustic-signature {
+    grid-column: 1 / -1;
+    grid-row: 6;
+
+    width: 100%;
+    max-width: 24rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  div.quarto-about-trestles .acoustic-signature figcaption {
+    margin-top: 0.25rem;
+    letter-spacing: 0.08em;
   }
 
 }
