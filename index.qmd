@@ -5,6 +5,7 @@ subtitle: |
   <span class="profile-institution">University of California, Los Angeles</span>
   <span class="profile-affiliation">PhD student in the <a href="https://pies.ucla.edu/person/muhammad-rehan-rehan/">Program in Indo-European Studies</a></span>
 image: assets/img/prof_pic.jpg
+image-alt: "Portrait of Muhammad Rehan"
 toc: false
 page-layout: full
 include-after-body: theme/about-acoustic.html
